@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team dining room — sample food menu</title>
+  <style>
+    :root {
+      --navy: #1a2b4a;
+      --teal: #0d9488;
+      --gold: #c9a227;
+      --bone: #f5f2eb;
+      --border: #d4cfc4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bone);
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo { height: 64px; width: auto; background: transparent; flex: 0 0 auto; }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header p { margin: 0.35rem 0 0; font-size: 0.9rem; opacity: 0.9; }
+    .tag {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+    }
+    main { max-width: 900px; margin: 0 auto; padding: 1.25rem; }
+    section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1rem;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.4rem;
+    }
+    .hours {
+      font-size: 0.9rem;
+      color: #374151;
+    }
+    .hours strong { color: var(--navy); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+      gap: 1rem;
+    }
+    .menu-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #faf9f7;
+      display: flex;
+      flex-direction: column;
+    }
+    .menu-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 400 / 280;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+    .menu-card-body {
+      padding: 0.75rem 0.85rem 0.85rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .menu-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+    .menu-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #4b5563;
+      flex: 1;
+    }
+    .menu-card .price {
+      margin-top: 0.5rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--teal);
+    }
+    .note {
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin: 0.75rem 0 0;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #6b7280;
+      padding: 0 1rem 2rem;
+    }
+    a.back {
+      color: var(--teal);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="group7-company-logo.svg" alt="Group 7" />
+    <div>
+    <h1>Team member dining room</h1>
+    <p>Group 7 · Hong Kong office · Floor 2</p>
+    <span class="tag">Workshop sample only</span>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>Service hours</h2>
+      <p class="hours">
+        <strong>Breakfast</strong> 07:30–09:30 ·
+        <strong>Lunch</strong> 11:30–14:00 ·
+        <strong>Tea</strong> 15:00–16:30<br />
+        Closed on public holidays and weekends.
+      </p>
+    </section>
+    <section>
+      <h2>Today’s lunch menu (sample)</h2>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <img src="group7-dining-menu-images/set-a-cantonese.jpg" width="800" height="560" alt="Set A — Cantonese: steamed fish, vegetables, rice, and soup" loading="lazy" />
+          <div class="menu-card-body">
+            <h3>Set A — Cantonese</h3>
+            <p>Steamed fish, pak choi, rice, soup</p>
+            <span class="price">$58 HKD</span>
+          </div>
+        </article>
+        <article class="menu-card">
+          <img src="group7-dining-menu-images/set-b-western.jpg" width="800" height="560" alt="Set B — Western: grilled chicken, salad, and mashed potato" loading="lazy" />
+          <div class="menu-card-body">
+            <h3>Set B — Western</h3>
+            <p>Grilled chicken, garden salad, mash</p>
+            <span class="price">$62 HKD</span>
+          </div>
+        </article>
+        <article class="menu-card">
+          <img src="group7-dining-menu-images/vegetarian-bowl.jpg" width="800" height="560" alt="Vegetarian bowl with tofu, greens, and brown rice" loading="lazy" />
+          <div class="menu-card-body">
+            <h3>Vegetarian bowl</h3>
+            <p>Tofu mapo, seasonal greens, brown rice</p>
+            <span class="price">$52 HKD</span>
+          </div>
+        </article>
+        <article class="menu-card">
+          <img src="group7-dining-menu-images/daily-noodle.jpg" width="800" height="560" alt="Daily noodle — beef brisket ho fun" loading="lazy" />
+          <div class="menu-card-body">
+            <h3>Daily noodle</h3>
+            <p>Beef brisket ho fun (chef’s choice)</p>
+            <span class="price">$48 HKD</span>
+          </div>
+        </article>
+        <article class="menu-card">
+          <img src="group7-dining-menu-images/grab-and-go.jpg" width="800" height="560" alt="Grab and go sandwich, fruit cup, and drink" loading="lazy" />
+          <div class="menu-card-body">
+            <h3>Grab &amp; go</h3>
+            <p>Sandwich + fruit cup + drink</p>
+            <span class="price">$38 HKD</span>
+          </div>
+        </article>
+      </div>
+      <p class="note">Sample stock photos (<a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a> / <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels</a>) stored in <code>group7-dining-menu-images/*.jpg</code> for offline demo. Replace with your canteen shots in production. Menu rotates weekly. Staff ID swipe at cashier.</p>
+    </section>
+    <section>
+      <h2>Allergen &amp; dietary</h2>
+      <p class="hours">Ask counter staff for nut-free, halal, or low-sodium options. Full allergen sheet available at the entrance.</p>
+    </section>
+    <p><a class="back" href="group7-monthly-absence-report-prototype.html">← Back to WorkForce Attendance Hub</a></p>
+  </main>
+  <footer>Synthetic intranet demo · not a real cafeteria menu</footer>
+</body>
+</html>

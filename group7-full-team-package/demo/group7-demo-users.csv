@@ -1,0 +1,6 @@
+name,role,department,staff_id,email,password,notes
+Andrew — HR Dept Head,dept_head,HR,,andrew.hrhead@demo.local,Group7-2026,HR reports
+Sam Cheng — IT Dept Head,dept_head,IT,E201,sam.ithead@demo.local,Group7-IT,Staff master E201
+Frank Lee — FM Dept Head,dept_head,Facilities,E301,fm.head@demo.local,Group7-FM,Staff master E301; late/absence demo
+HR Administrator,hr,,,hr@demo.local,demo123,Publishes org reports
+Patricia Cheung — Finance Dept Head,dept_head,Finance,E401,finance.head@demo.local,demo123,Staff master E401; Finance-only view

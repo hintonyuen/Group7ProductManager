@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Internal Company Event</title>
+  <style>
+    :root {
+      --navy: #1a2b4a;
+      --teal: #0d9488;
+      --gold: #c9a227;
+      --bone: #f5f2eb;
+      --border: #d4cfc4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bone);
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo {
+      flex: 0 0 auto;
+      height: 64px;
+      width: auto;
+      background: transparent;
+    }
+    header .titles { min-width: 0; }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header p { margin: 0.35rem 0 0; font-size: 0.9rem; opacity: 0.9; }
+    .tag {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+    }
+    main { max-width: 900px; margin: 0 auto; padding: 1.25rem; }
+    section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1rem;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.4rem;
+    }
+    .lead { font-size: 0.9rem; color: #374151; margin: 0 0 0.75rem; }
+    dl { margin: 0; display: grid; grid-template-columns: 9rem 1fr; gap: 0.45rem 0.75rem; font-size: 0.92rem; }
+    dt { font-weight: 700; color: var(--navy); }
+    dd { margin: 0; }
+    ul { margin: 0.25rem 0 0; padding-left: 1.15rem; }
+    li { margin-bottom: 0.35rem; }
+    footer { font-size: 0.8rem; color: #6b7280; text-align: center; padding: 0.5rem 1rem 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="group7-company-logo.svg" alt="Group 7" />
+    <div class="titles">
+      <h1>Internal Company Event</h1>
+      <p>Group 7 · workshop sample · not a live intranet page</p>
+      <span class="tag">Sample</span>
+    </div>
+  </header>
+  <main>
+    <section id="town-hall">
+      <h2>Town hall</h2>
+      <p class="lead">Quarterly update for all staff. Synthetic demo content.</p>
+      <dl>
+        <dt>Date</dt>
+        <dd>Thursday, 15 January 2026</dd>
+        <dt>Time</dt>
+        <dd>15:00 – 16:00</dd>
+        <dt>Venue</dt>
+        <dd>Multi-purpose room, 2/F</dd>
+        <dt>Host</dt>
+        <dd>Chief Executive Office</dd>
+        <dt>Who</dt>
+        <dd>All departments</dd>
+      </dl>
+    </section>
+    <section id="wellness">
+      <h2>Wellness morning</h2>
+      <p class="lead">Optional stretch and health talk. Synthetic demo content.</p>
+      <dl>
+        <dt>Date</dt>
+        <dd>Friday, 20 March 2026</dd>
+        <dt>Time</dt>
+        <dd>08:30 – 09:15</dd>
+        <dt>Venue</dt>
+        <dd>Staff dining room, 3/F</dd>
+        <dt>Host</dt>
+        <dd>HR · People and Culture</dd>
+        <dt>Who</dt>
+        <dd>Open to all staff. Tell your manager if you will join.</dd>
+      </dl>
+    </section>
+    <section id="christmas-party">
+      <h2>Christmas party</h2>
+      <p class="lead">Staff celebration before the holiday break. Synthetic demo content.</p>
+      <dl>
+        <dt>Date</dt>
+        <dd>Wednesday, 23 December 2026</dd>
+        <dt>Time</dt>
+        <dd>16:00 – 18:00</dd>
+        <dt>Venue</dt>
+        <dd>Staff dining room, 3/F</dd>
+        <dt>Host</dt>
+        <dd>HR · People and Culture</dd>
+        <dt>Who</dt>
+        <dd>All departments, including HR, IT, Facilities, and Finance</dd>
+        <dt>Dress</dt>
+        <dd>Festive casual. Optional gift exchange (about HK$100).</dd>
+      </dl>
+      <ul>
+        <li>Afternoon tea, carols playlist, and a short lucky draw.</li>
+        <li>Reply by 16 December 2026 so catering can be confirmed.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>Workshop prototype only · synthetic event · not for production</footer>
+</body>
+</html>

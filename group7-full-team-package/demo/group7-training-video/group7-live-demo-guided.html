@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Group 7 — WorkForce Attendance Hub training guide</title>
+  <style>
+    :root { --navy: #1a2b4a; --teal: #0d9488; --gold: #c9a227; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: system-ui, "PingFang HK", sans-serif; }
+    body { display: flex; flex-direction: column; background: #111827; color: #f9fafb; }
+    .top {
+      padding: 0.5rem 1rem; background: var(--navy); border-bottom: 3px solid var(--gold);
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .top h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+    .top .warn { font-size: 0.82rem; opacity: 0.9; }
+    .main { flex: 1; display: flex; min-height: 0; }
+    .rail {
+      width: min(100%, 360px); background: #1f2937; border-right: 1px solid #374151;
+      display: flex; flex-direction: column; padding: 1rem;
+    }
+    .step-tag { font-size: 0.75rem; color: var(--gold); font-weight: 700; letter-spacing: 0.04em; }
+    .rail h2 { margin: 0.25rem 0 0.5rem; font-size: 1.15rem; line-height: 1.35; }
+    .rail .en { font-size: 0.82rem; color: #9ca3af; margin-bottom: 0.75rem; line-height: 1.45; }
+    .rail ul { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; line-height: 1.5; }
+    .rail li { margin-bottom: 0.35rem; }
+    .rail code { background: #111827; padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.85em; }
+    .audio-box { margin-top: auto; padding-top: 1rem; border-top: 1px solid #374151; }
+    .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.65rem; }
+    button {
+      background: var(--teal); color: #fff; border: none; padding: 0.5rem 0.85rem;
+      border-radius: 8px; font-size: 0.88rem; cursor: pointer; font-weight: 600;
+    }
+    button.ghost { background: transparent; border: 1px solid #6b7280; font-weight: 500; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .progress { font-size: 0.8rem; color: #9ca3af; margin-top: 0.5rem; }
+    .frame-wrap { flex: 1; background: #0a1020; position: relative; min-width: 0; }
+    iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+    .label-live {
+      position: absolute; top: 0.5rem; left: 0.5rem; z-index: 2;
+      background: rgba(13,148,136,0.9); color: #fff; font-size: 0.7rem;
+      padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600;
+    }
+    @media (max-width: 800px) {
+      .main { flex-direction: column; }
+      .rail { width: 100%; max-height: 42vh; overflow: auto; }
+      .frame-wrap { min-height: 50vh; }
+    }
+    #fileBlock {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: #1a2b4a; color: #fff; padding: 2rem; overflow: auto;
+    }
+    #fileBlock.on { display: flex; align-items: center; justify-content: center; }
+    #fileBlock .card {
+      max-width: 28rem; background: #fff; color: #1f2937; padding: 1.5rem;
+      border-radius: 12px; border-top: 6px solid #c9a227;
+    }
+    #fileBlock h2 { margin: 0 0 0.75rem; color: #1a2b4a; }
+    #fileBlock ol { padding-left: 1.2rem; line-height: 1.55; }
+    #fileBlock a.btn {
+      display: inline-block; margin-top: 1rem; background: #0d9488; color: #fff;
+      padding: 0.6rem 1rem; border-radius: 8px; text-decoration: none; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div id="fileBlock" role="alert">
+    <div class="card">
+      <h2>頁面顯示唔到？You opened the file the wrong way</h2>
+      <p>唔好雙擊 HTML。<strong>要先開 server</strong>，再用 localhost：</p>
+      <ol>
+        <li><strong>Mac：</strong> double-click <code>start-live-demo-mac.command</code>（在 <code>demo</code> 資料夾）</li>
+        <li><strong>Windows：</strong> double-click <code>start-live-demo-windows.bat</code></li>
+        <li>瀏覽器會自動開：<code>http://localhost:8765/group7-live-demo-guided.html</code></li>
+      </ol>
+      <p style="font-size:0.9rem;color:#6b7280;">若 server 已開，手動貼上上述網址到 Chrome / Safari / Edge。</p>
+      <a class="btn" id="tryLocalhost" href="http://localhost:8765/group7-live-demo-guided.html">Try localhost link</a>
+    </div>
+  </div>
+  <div class="top">
+    <h1>Group 7 · WorkForce Attendance Hub · 培訓示範</h1>
+    <span class="warn">必須用 <code>http://localhost:8765/</code> 開此頁（勿用 file://）</span>
+  </div>
+  <div class="main">
+    <aside class="rail" id="rail">
+      <span class="step-tag" id="stepTag">STEP 1 / 8</span>
+      <h2 id="stepTitle"></h2>
+      <p class="en" id="stepEn"></p>
+      <ul id="stepBullets"></ul>
+      <div class="audio-box">
+        <audio id="vo" preload="auto"></audio>
+        <span style="font-size:0.8rem;color:#9ca3af;display:block;margin-bottom:0.35rem;">
+          ▶ Play step 會播粵語旁白。旁白講完可自動下一步。右邊係真系統，請跟住清單同步操作。
+        </span>
+        <div class="controls">
+          <button type="button" id="playBtn">▶ Play step</button>
+          <button type="button" id="prevBtn" class="ghost">← Back</button>
+          <button type="button" id="nextBtn">Next →</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:0.35rem;margin-top:0.5rem;font-size:0.85rem;">
+          <input type="checkbox" id="autoNext" checked /> Auto next after voice
+        </label>
+        <p class="progress" id="prog"></p>
+      </div>
+    </aside>
+    <div class="frame-wrap">
+      <span class="label-live">LIVE · real dashboard</span>
+      <iframe id="app" title="WorkForce Attendance Hub" src="group7-monthly-absence-report-prototype.html"></iframe>
+    </div>
+  </div>
+  <script>
+    const STEPS = [
+      {
+        title: '歡迎 · Group 7 登入畫面',
+        en: 'Open the live WorkForce Attendance Hub and point at the Group 7 sign-in screen.',
+        bullets: ['講明公司名係 <strong>Group 7</strong>', '右邊係真正系統，唔係投影片', '指向 Sign in'],
+        audio: 'live-demo-guided/audio/step-01-yue.mp3'
+      },
+      {
+        title: 'HR 管理員登入',
+        en: 'Sign in as HR Admin so policy, the scheduled job, and data import appear.',
+        bullets: ['<code>hr@demo.local</code> / <code>demo123</code>', '徽章應顯示 <strong>HR workspace</strong>', '部門主管唔會見到下面三欄'],
+        audio: 'live-demo-guided/audio/step-02-yue.mp3'
+      },
+      {
+        title: '排程工作 + 載入示範資料',
+        en: 'Show the HR-only scheduled job, then load demo data on demand.',
+        bullets: ['Status、Frequency、Run time，然後 <strong>Save schedule</strong>', '預設：每日午夜；分頁要開住', '撳 <strong>Load demo data (on demand)</strong>，等出勤表有紀錄'],
+        audio: 'live-demo-guided/audio/step-03-yue.mp3'
+      },
+      {
+        title: '篩選、顏色、排序',
+        en: 'Filter October 2026, explain row colours, and sort a column.',
+        bullets: ['Report period → <strong>2026-10</strong>', '遲到粉紅、早退橙、假期綠、無打卡灰', '撳欄位標題排序；團隊成員名單按姓名'],
+        audio: 'live-demo-guided/audio/step-04-yue.mp3'
+      },
+      {
+        title: '下載 CSV + 統計圖',
+        en: 'Download the attendance CSV and open the statistics chart.',
+        bullets: ['<strong>Download attendance (CSV)</strong> — 有標題同欄位名', '<strong>View statistics chart</strong> — 允許彈出視窗', '喺新視窗換圖表類型'],
+        audio: 'live-demo-guided/audio/step-05-yue.mp3'
+      },
+      {
+        title: 'Quick links · 公司活動',
+        en: 'Open one rolling-banner page and show the Group 7 name.',
+        bullets: ['巴士、飯堂、內部職位、<strong>Internal Company Event</strong>', '活動頁有 town hall、wellness、聖誕派對', '頁面公司名係 Group 7'],
+        audio: 'live-demo-guided/audio/step-06-yue.mp3'
+      },
+      {
+        title: '部門主管登入',
+        en: 'Sign out and sign in as the IT department head.',
+        bullets: ['Sign out', '<code>sam.ithead@demo.local</code> / <code>Group7-IT</code>', '自動載入，只見 IT；冇排程同匯入'],
+        audio: 'live-demo-guided/audio/step-07-yue.mp3'
+      },
+      {
+        title: '總結 + 收集 feedback',
+        en: 'Remind the team to use localhost, then ask for feedback.',
+        bullets: ['用 <code>http://localhost:8765/</code>，唔好雙擊 HTML', '回饋：角色、要改嘅畫面、一定要有嘅功能'],
+        audio: 'live-demo-guided/audio/step-08-yue.mp3'
+      }
+    ];
+
+    let idx = 0;
+    const vo = document.getElementById('vo');
+    const autoNext = document.getElementById('autoNext');
+
+    function render(i) {
+      idx = i;
+      const s = STEPS[i];
+      document.getElementById('stepTag').textContent = 'STEP ' + (i + 1) + ' / ' + STEPS.length;
+      document.getElementById('stepTitle').textContent = s.title;
+      document.getElementById('stepEn').textContent = s.en;
+      document.getElementById('stepBullets').innerHTML = s.bullets.map(b => '<li>' + b + '</li>').join('');
+      vo.src = s.audio;
+      vo.load();
+      document.getElementById('prevBtn').disabled = i === 0;
+      document.getElementById('nextBtn').disabled = i === STEPS.length - 1;
+      document.getElementById('prog').textContent = 'Voice: ' + s.audio.split('/').pop();
+    }
+
+    function play() {
+      vo.play().catch(() => alert('無法播放旁白。請確認用 localhost 開此頁，同 live-demo-guided/audio/ 資料夾齊全。'));
+    }
+
+    vo.addEventListener('ended', () => {
+      if (autoNext.checked && idx < STEPS.length - 1) {
+        render(idx + 1);
+        play();
+      }
+    });
+
+    document.getElementById('playBtn').onclick = play;
+    document.getElementById('prevBtn').onclick = () => { vo.pause(); render(idx - 1); };
+    document.getElementById('nextBtn').onclick = () => { vo.pause(); render(idx + 1); };
+
+    if (location.protocol === 'file:') {
+      document.getElementById('fileBlock').classList.add('on');
+      document.querySelector('.main').style.visibility = 'hidden';
+    }
+
+    const app = document.getElementById('app');
+    app.addEventListener('load', () => {
+      try {
+        const doc = app.contentDocument;
+        if (doc && !doc.body?.textContent?.trim()) {
+          app.replaceWith(Object.assign(document.createElement('p'), {
+            textContent: 'Dashboard iframe empty — start server from demo folder, then reload.',
+            style: 'padding:2rem;color:#fff'
+          }));
+        }
+      } catch (_) { /* cross-origin would not happen on localhost */ }
+    });
+
+    render(0);
+  </script>
+</body>
+</html>

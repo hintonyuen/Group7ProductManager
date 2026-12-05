@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Internal vacancies — sample</title>
+  <style>
+    :root {
+      --navy: #1a2b4a;
+      --teal: #0d9488;
+      --gold: #c9a227;
+      --bone: #f5f2eb;
+      --border: #d4cfc4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bone);
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo { height: 64px; width: auto; background: transparent; flex: 0 0 auto; }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header p { margin: 0.35rem 0 0; font-size: 0.9rem; opacity: 0.9; }
+    .tag {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+    }
+    main { max-width: 900px; margin: 0 auto; padding: 1.25rem; }
+    section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1rem;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.4rem;
+    }
+    .lead { font-size: 0.9rem; color: #374151; margin: 0 0 0.75rem; }
+    .lead strong { color: var(--navy); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.6rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) { background: #faf9f7; }
+    .dept {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.4rem;
+      border-radius: 3px;
+      background: #e0f2f1;
+      color: #0f766e;
+    }
+    .status-open {
+      color: #047857;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .vacancy-title { font-weight: 600; color: var(--navy); }
+    a.apply-link {
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(13, 148, 136, 0.45);
+    }
+    a.apply-link:hover { color: var(--navy); border-color: var(--gold); }
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.85rem;
+      color: #1e3a8a;
+      margin-bottom: 0.75rem;
+    }
+    ul.steps {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+      color: #374151;
+    }
+    .note {
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin: 0.75rem 0 0;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #6b7280;
+      padding: 0 1rem 2rem;
+    }
+    a.back { color: var(--teal); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="group7-company-logo.svg" alt="Group 7" />
+    <div>
+    <h1>Internal vacancies</h1>
+    <p>Group 7 · Careers · Employees only</p>
+    <span class="tag">Workshop sample only</span>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>How internal hiring works</h2>
+      <p class="lead">
+        Current staff may apply for open roles listed below. You must have been in your current role for at least
+        <strong>12 months</strong> unless your manager supports an exception. Apply before the closing date using
+        your staff ID.
+      </p>
+      <div class="callout">
+        <strong>Demo:</strong> Apply links do not submit anywhere. In production, link to your ATS or HR inbox.
+      </div>
+      <ol class="steps">
+        <li>Discuss interest with your line manager.</li>
+        <li>Submit application with internal application form + updated CV.</li>
+        <li>HR screens; shortlist notified within 10 business days (sample SLA).</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Open roles (sample list)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Ref</th>
+            <th>Role</th>
+            <th>Department</th>
+            <th>Location</th>
+            <th>Closes</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>INT-2026-041</td>
+            <td class="vacancy-title">HR Business Partner</td>
+            <td><span class="dept">HR</span></td>
+            <td>Hong Kong</td>
+            <td>15 Dec 2026</td>
+            <td><span class="status-open">Open</span><br><a class="apply-link" href="#apply">Apply</a></td>
+          </tr>
+          <tr>
+            <td>INT-2026-052</td>
+            <td class="vacancy-title">IT Service Desk Team Lead</td>
+            <td><span class="dept">IT</span></td>
+            <td>Hong Kong</td>
+            <td>8 Jan 2027</td>
+            <td><span class="status-open">Open</span><br><a class="apply-link" href="#apply">Apply</a></td>
+          </tr>
+          <tr>
+            <td>INT-2026-058</td>
+            <td class="vacancy-title">Facilities Coordinator</td>
+            <td><span class="dept">Facilities</span></td>
+            <td>Hong Kong</td>
+            <td>22 Dec 2026</td>
+            <td><span class="status-open">Open</span><br><a class="apply-link" href="#apply">Apply</a></td>
+          </tr>
+          <tr>
+            <td>INT-2026-063</td>
+            <td class="vacancy-title">Finance Analyst (FP&amp;A)</td>
+            <td><span class="dept">Finance</span></td>
+            <td>Hong Kong</td>
+            <td>5 Jan 2027</td>
+            <td><span class="status-open">Open</span><br><a class="apply-link" href="#apply">Apply</a></td>
+          </tr>
+          <tr>
+            <td>INT-2026-071</td>
+            <td class="vacancy-title">People Analytics Specialist</td>
+            <td><span class="dept">HR</span></td>
+            <td>Hybrid</td>
+            <td>31 Dec 2026</td>
+            <td><span class="status-open">Open</span><br><a class="apply-link" href="#apply">Apply</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note" id="apply">Apply buttons are placeholders. Contact <strong>hr@demo.local</strong> in this workshop scenario.</p>
+    </section>
+
+    <section>
+      <h2>Eligibility reminder</h2>
+      <p class="lead">
+        Internal moves follow transfer policy: manager approval, payroll impact check, and notice period aligned with
+        company handbook. Salary alignment reviewed at offer stage.
+      </p>
+    </section>
+
+    <p><a class="back" href="group7-monthly-absence-report-prototype.html">← Back to WorkForce Attendance Hub</a></p>
+  </main>
+  <footer>Synthetic intranet demo · not live recruitment</footer>
+</body>
+</html>

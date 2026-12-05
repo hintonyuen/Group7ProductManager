@@ -1,0 +1,1 @@
+第四步：<#0.25#>試 Download attendance，下載 CSV 俾 HR 留記錄。<#0.35#>跟住撳 View statistics chart。<#0.35#>如果彈唔出，要允許 localhost 彈出視窗。<#0.35#>喺新視窗換 bar、pie、stacked 圖表類型。<#0.35#>搞掂就撳下一步。

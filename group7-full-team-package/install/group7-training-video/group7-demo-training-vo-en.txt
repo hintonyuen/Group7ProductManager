@@ -1,0 +1,17 @@
+Welcome to the Workforce Attendance Hub training. This is a Group 7 workshop prototype with sample October 2026 data. It is for review only, not production.
+
+Everyone gets the same zip file: group7-full-team-package. Unzip it anywhere on your computer.
+
+Here is the one rule: do not double-click the dashboard HTML file. That breaks the statistics chart and quick links. Start the local demo server first.
+
+On Mac, open the demo folder and double-click start-demo-mac.command. On Windows, double-click start-demo-windows.bat. Keep that window open.
+
+In Chrome, Edge, or Safari, open localhost port 8765, then group7-monthly-absence-report-prototype.html.
+
+Sign in with a demo account. HR Admin uses hr at demo dot local, password demo123, then tap Load demo data.
+
+Department heads sign in with their department email. Demo data loads automatically. Try Dashboard criteria, download CSV, View statistics chart, and the quick links ticker after sign-in. Allow pop-ups for localhost if the chart does not open.
+
+If something fails, check you are on localhost not file colon slash slash, the server runs from the demo folder, and you are signed in for the ticker. Read TROUBLESHOOTING in the zip, or the team user guide.
+
+Thank you. Send feedback to the product team: your role, the screen, and must-fix versus nice-to-have.

@@ -1,0 +1,1 @@
+第二步：<#0.25#>喺右邊畫面用 HR 管理員登入。<#0.35#>Email 係 hr@demo.local，密碼 demo123。<#0.35#>登入之後向下搵 Data import，撳「Load demo data on demand」。<#0.35#>等綠色訊息出嚟，下面 Daily attendance register 有條數就先。<#0.35#>做好就撳下一步。

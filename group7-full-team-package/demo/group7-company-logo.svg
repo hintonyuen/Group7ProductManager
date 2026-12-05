@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 88" role="img" aria-label="Group 7">
+  <g transform="translate(4,8) scale(0.68)">
+    <path d="M58 18c28 4 46 28 40 52" fill="none" stroke="#f5a623" stroke-width="14" stroke-linecap="round"/>
+    <path d="M22 78c8-36 28-58 62-62" fill="none" stroke="#f5a623" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="62" cy="48" r="14" fill="#f5a623"/>
+    <path d="M36 70c22 18 58 16 78-8" fill="none" stroke="#1e88e5" stroke-width="14" stroke-linecap="round"/>
+    <path d="M48 86c32 8 70-6 86-28" fill="none" stroke="#1e88e5" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <text x="100" y="54" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Group 7</text>
+</svg>

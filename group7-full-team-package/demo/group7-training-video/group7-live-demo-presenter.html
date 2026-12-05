@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Group 7 — Live demo presenter guide</title>
+  <style>
+    :root { --navy: #1a2b4a; --teal: #0d9488; --gold: #c9a227; }
+    body {
+      font-family: system-ui, "PingFang HK", sans-serif;
+      max-width: 52rem; margin: 0 auto; padding: 1.25rem;
+      background: #f5f2eb; color: #1f2937; line-height: 1.5;
+    }
+    h1 { color: var(--navy); border-bottom: 3px solid var(--gold); padding-bottom: 0.35rem; }
+    .live {
+      background: #ecfdf5; border: 2px solid var(--teal); border-radius: 10px;
+      padding: 1rem 1.15rem; margin: 1rem 0;
+    }
+  .live a.btn {
+    display: inline-block; margin: 0.5rem 0.5rem 0 0;
+    background: var(--teal); color: #fff; text-decoration: none;
+    padding: 0.55rem 1rem; border-radius: 8px; font-weight: 600;
+  }
+    .live a.btn.alt { background: var(--navy); }
+    ol.steps { padding-left: 0; list-style: none; counter-reset: s; }
+    ol.steps li {
+      counter-increment: s; margin-bottom: 1rem; padding: 0.85rem 1rem 0.85rem 3rem;
+      background: #fff; border-radius: 8px; border: 1px solid #d4cfc4; position: relative;
+    }
+    ol.steps li::before {
+      content: counter(s); position: absolute; left: 0.75rem; top: 0.85rem;
+      width: 1.75rem; height: 1.75rem; line-height: 1.75rem; text-align: center;
+      background: var(--teal); color: #fff; border-radius: 50%; font-weight: 700; font-size: 0.9rem;
+    }
+    .say { margin-top: 0.5rem; padding: 0.5rem 0.65rem; background: #fffbeb; border-left: 4px solid var(--gold); font-size: 0.95rem; }
+    .en { font-size: 0.88rem; color: #4b5563; margin-top: 0.35rem; }
+    code { background: #f3f4f6; padding: 0.1rem 0.3rem; border-radius: 4px; }
+    footer { font-size: 0.82rem; color: #6b7280; margin-top: 2rem; }
+    .warn { background: #fef2f2; border-color: #f87171; padding: 0.65rem; border-radius: 6px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Group 7 現場示範 · Live demo</h1>
+  <p>俾團隊睇<strong>真 dashboard</strong>（唔係淨係 MP3）。你自己 follow 步驟，或者 share 呢頁畀同事一齊開。</p>
+
+  <div class="warn">
+    <strong>Before you present:</strong> demo server must be running from the <code>demo/</code> folder.
+    Mac: <code>start-demo-mac.command</code> · Windows: <code>start-demo-windows.bat</code>
+  </div>
+
+  <div class="live">
+    <strong>Live app (open in a new tab)</strong><br />
+    <a class="btn" href="http://localhost:8765/group7-monthly-absence-report-prototype.html" target="_blank" rel="noopener">
+      ▶ Open Workforce Attendance Hub
+    </a>
+    <a class="btn alt" href="http://localhost:8765/group7-dining-food-menu-sample.html" target="_blank" rel="noopener">
+      Sample: Food menu
+    </a>
+    <a class="btn alt" href="http://localhost:8765/group7-attendance-statistics-chart.html" target="_blank" rel="noopener">
+      Sample: Statistics chart
+    </a>
+    <p style="margin:0.5rem 0 0;font-size:0.9rem;">If the link fails, start the server first (see user guide).</p>
+  </div>
+
+  <h2>Presenter script (~8 minutes)</h2>
+  <ol class="steps">
+    <li>
+      <strong>畫面：登入頁</strong>
+      <div class="say">呢個係 Group 7 工作坊原型——集中睇出勤、請假同部門篩選，資料係 2026 年 10 月示範數據。</div>
+      <div class="en">This is the workshop prototype — attendance, leave, and dept filters on Oct 2026 sample data.</div>
+    </li>
+    <li>
+      <strong>HR 示範 — <code>hr@demo.local</code> / <code>demo123</code></strong>
+      <div class="say">HR 登入之後撳「Load demo data」，會由 <code>group7-oct2026-sample</code> 讀 CSV。下面 register 會即刻更新。</div>
+      <div class="en">Sign in as HR → Load demo data (on demand) → register fills from CSVs on disk.</div>
+    </li>
+    <li>
+      <strong>Policy + Dashboard criteria</strong>
+      <div class="say">上面係辦公時間同公眾假期規則。跟住揀 2026-10、Late / Sick，睇 pink / orange highlight。</div>
+      <div class="en">Show policy, pick month 2026-10, filter Late or Sick, point out highlights.</div>
+    </li>
+    <li>
+      <strong>Download CSV + 統計圖</strong>
+      <div class="say">Download attendance 俾 HR 做紀錄；「View statistics chart」開新視窗——記得 allow localhost pop-ups。</div>
+      <div class="en">Download CSV; open statistics chart (allow pop-ups).</div>
+    </li>
+    <li>
+      <strong>Quick links ticker</strong>
+      <div class="say">登入後會見跑馬燈：穿梭巴士、飯堂餐單、內部招聘——全部都係 sample page，示範「員工自助」連結。</div>
+      <div class="en">After sign-in, ticker links to shuttle, dining, vacancies (sample pages).</div>
+    </li>
+    <li>
+      <strong>部門主管 — e.g. <code>sam.ithead@demo.local</code> / <code>Group7-IT</code></strong>
+      <div class="say">Sign out，換 IT 主管登入。唔使 Load——資料自動載入，只見到自己部門相關 view。</div>
+      <div class="en">Dept head: auto-load, no Load button; scoped team view.</div>
+    </li>
+    <li>
+      <strong>收集 feedback</strong>
+      <div class="say">請大家 note：角色、畫面、must-fix vs nice-to-have。</div>
+      <div class="en">Ask for role, screen, must-fix vs nice-to-have.</div>
+    </li>
+  </ol>
+
+  <h2>Optional: play training voice while demoing</h2>
+  <p>Open <a href="group7-team-training-movie.html">group7-team-training-movie.html</a> on a second screen (粵語), then run this live demo on the main screen.</p>
+
+  <footer>Workshop prototype · Synthetic data · Live demo requires <code>http://localhost:8765</code></footer>
+</body>
+</html>

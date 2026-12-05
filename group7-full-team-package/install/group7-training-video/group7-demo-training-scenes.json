@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "title": {
+      "en": "Group 7 Workforce Attendance Hub — Training video storyboard",
+      "zh": "Group 7 出勤儀表板 — 培訓影片分鏡"
+    },
+    "source": "Written for group7-full-team-package handoff",
+    "duration": "~2:30",
+    "notes": "Screen-record demo/ folder while playing VO, or use Descript prompts per scene."
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "time": "0:00–0:20",
+      "en": {
+        "goal": "Welcome and scope",
+        "narration": "Welcome to the Workforce Attendance Hub training. This is a Group 7 workshop prototype with synthetic October 2026 data. It is for review and learning only, not production use.",
+        "ttsScript": "",
+        "visual": "Title card: navy background, gold rule, product name. Cut to facilitator smiling or company logo.",
+        "onScreen": "Workforce Attendance Hub · Workshop demo",
+        "asset": "slide-01-title.png",
+        "risk": "State clearly: sample data only."
+      },
+      "zh": {
+        "goal": "歡迎與說明範圍",
+        "narration": "歡迎參加 Workforce Attendance Hub 培訓。這是 Group 7 工作坊原型，使用 2026 年 10 月示範資料，只供評審與學習，非正式系統。",
+        "ttsScript": "",
+        "visual": "標題卡：深藍底、金色線條、產品名稱。",
+        "onScreen": "出勤集中平台 · 工作坊示範",
+        "asset": "slide-01-title.png",
+        "risk": "必須說明為示範資料。"
+      }
+    },
+    {
+      "id": 2,
+      "time": "0:20–0:45",
+      "en": {
+        "goal": "One zip, one rule",
+        "narration": "Everyone gets the same zip file: group7-full-team-package. Unzip it anywhere. Here is the one rule: do not double-click the dashboard HTML. That breaks the statistics chart and quick links. You must start the local demo server first.",
+        "ttsScript": "",
+        "visual": "Show zip in Finder/Explorer; red X over double-click on HTML; green check on start-demo script.",
+        "onScreen": "Do NOT file:// — use localhost",
+        "asset": "slide-02-one-rule.png",
+        "risk": "Emphasize file versus http."
+      },
+      "zh": {
+        "goal": "同一 zip 與唯一守則",
+        "narration": "所有人都用同一個 group7-full-team-package 壓縮檔。解壓即可。唯一守則：不要雙擊儀表板 HTML，否則統計圖與快速連結會失效。請先啟動本機示範伺服器。",
+        "ttsScript": "",
+        "visual": "示範 zip；HTML 雙擊打叉；啟動腳本打勾。",
+        "onScreen": "勿用 file://，請用 localhost",
+        "asset": "slide-02-one-rule.png",
+        "risk": "強調 http 與 file 分別。"
+      }
+    },
+    {
+      "id": 3,
+      "time": "0:45–1:10",
+      "en": {
+        "goal": "Mac and Windows start",
+        "narration": "Open the demo folder. On Mac, double-click start-demo-mac.command. On Windows, double-click start-demo-windows.bat. Keep that window open. In your browser, open localhost port 8765, then group7-monthly-absence-report-prototype dot html.",
+        "ttsScript": "",
+        "visual": "Split screen: Mac Terminal + Windows cmd; browser address bar highlight.",
+        "onScreen": "http://localhost:8765/group7-monthly-absence-report-prototype.html",
+        "asset": "slide-03-start-server.png",
+        "risk": "Server must run from demo folder."
+      },
+      "zh": {
+        "goal": "Mac / Windows 啟動",
+        "narration": "打開 demo 資料夾。Mac 雙擊 start-demo-mac.command；Windows 雙擊 start-demo-windows.bat。視窗要保持開啟。瀏覽器開啟 localhost 8765 及儀表板網址。",
+        "ttsScript": "",
+        "visual": "分屏：Mac 與 Windows 終端；瀏覽器網址列。",
+        "onScreen": "localhost:8765 儀表板網址",
+        "asset": "slide-03-start-server.png",
+        "risk": "伺服器須在 demo 目錄啟動。"
+      }
+    },
+    {
+      "id": 4,
+      "time": "1:10–1:50",
+      "en": {
+        "goal": "Sign-in and roles",
+        "narration": "Sign in with a demo account. HR Admin uses hr at demo dot local, password demo123. HR loads demo data on demand. Department heads sign in with their department email — data loads automatically. Try Dashboard criteria, download CSV, View statistics chart, and the quick links ticker after sign-in. Allow pop-ups for localhost if the chart window is blocked.",
+        "ttsScript": "",
+        "visual": "Screen recording: login, HR Load demo, dept head dashboard, chart popup, ticker scroll.",
+        "onScreen": "Demo logins table",
+        "asset": "screen-recording-dashboard.mp4",
+        "risk": "Do not share real employee data in recordings."
+      },
+      "zh": {
+        "goal": "登入與角色",
+        "narration": "用示範帳號登入。HR 管理員載入示範資料；部門主管登入後自動載入。可試篩選、下載 CSV、統計圖與快速連結；若彈出視窗被擋，請允許 localhost 彈出。",
+        "ttsScript": "",
+        "visual": "錄屏：登入、HR 載入、主管檢視、圖表、跑馬燈。",
+        "onScreen": "示範帳號表",
+        "asset": "screen-recording-dashboard.mp4",
+        "risk": "錄影勿用真實員工資料。"
+      }
+    },
+    {
+      "id": 5,
+      "time": "1:50–2:30",
+      "en": {
+        "goal": "Help and close",
+        "narration": "If something fails, check you are on localhost not file colon slash slash, the server is running from the demo folder, and you are signed in for the ticker. Read TROUBLESHOOTING in the zip, or the team user guide HTML. Optional: install the Cursor skill for Agent help. Thanks for exploring the hub — send your feedback to the product team.",
+        "ttsScript": "",
+        "visual": "Checklist animation; end card with contact / feedback.",
+        "onScreen": "Need help? → User guide + TROUBLESHOOTING.md",
+        "asset": "slide-05-close.png",
+        "risk": "Point to official package only."
+      },
+      "zh": {
+        "goal": "支援與結尾",
+        "narration": "若出問題，請確認使用 localhost、伺服器在 demo 目錄、并已登入以顯示快速連結。可查 zip 內 TROUBLESHOOTING 或團隊使用指南。可選擇安裝 Cursor skill 求助 Agent。感謝試用，歡迎回饋產品團隊。",
+        "ttsScript": "",
+        "visual": "檢查清單；結尾卡。",
+        "onScreen": "協助 → 使用指南",
+        "asset": "slide-05-close.png",
+        "risk": "僅指向官方套件。"
+      }
+    }
+  ]
+}

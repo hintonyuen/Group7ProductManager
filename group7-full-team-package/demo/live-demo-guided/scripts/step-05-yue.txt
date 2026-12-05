@@ -1,0 +1,1 @@
+跟住撳 Download attendance，下載 CSV。<#0.35#>個檔有標題、期間、篩選條件同欄位名稱。<#0.35#>然後撳 View statistics chart。<#0.35#>如果彈唔出，請允許 localhost 彈出視窗。<#0.35#>喺新視窗可以換圖表類型。
