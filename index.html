@@ -1,345 +1,486 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HR Absence Report</title>
+  <title>Monthly Absence Report</title>
   <style>
     :root {
       --ink: #1c2430;
       --muted: #5c6775;
-      --line: #e2dcd2;
-      --paper: #f3efe7;
+      --line: #e4ddd2;
+      --paper: #f6f3ed;
       --card: #fffcf8;
-      --teal: #0e5c5a;
-      --teal-soft: #e5f2f1;
-      --warn: #8a3d2a;
+      --accent: #1f4b6e;
+      --accent-soft: #e7eef4;
+      --late: #8a5a12;
+      --late-bg: #f8efdc;
+      --sick: #1d5c57;
+      --sick-bg: #e5f3f1;
+      --miss: #6b3a3a;
+      --miss-bg: #f8e8e6;
+      --ok: #3d4a3e;
+      --ok-bg: #e8eee8;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Segoe UI", Calibri, sans-serif;
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
       color: var(--ink);
       background: var(--paper);
       line-height: 1.45;
     }
 
-    main {
-      max-width: 1080px;
+    .wrap {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 20px 40px;
+      padding: 28px 20px 48px;
     }
 
-    header h1 {
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-end;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+
+    .sub {
       margin: 0;
-      font-size: 1.8rem;
-      letter-spacing: -0.02em;
+      color: var(--muted);
+      font-size: 15px;
     }
 
     .month {
-      margin: 4px 0 0;
-      color: var(--muted);
+      margin: 0;
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--accent);
     }
 
-    .controls {
-      margin: 22px 0 18px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    label { font-weight: 600; }
-
-    select {
-      font: inherit;
-      padding: 8px 12px;
-      border: 1px solid #c9c1b4;
-      border-radius: 8px;
-      background: white;
-      min-width: 220px;
-    }
-
-    .reports {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    section {
+    .settings, .panel {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 16px 16px 12px;
-      min-height: 240px;
     }
 
-    section h2 {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
+    .settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
     }
 
-    .banner {
-      margin: 0 0 12px;
-      padding: 10px 12px;
-      background: var(--teal-soft);
-      color: var(--teal);
-      border-radius: 8px;
-      font-weight: 700;
+    .settings h2, .panel h2 {
+      margin: 0;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
+
+    .settings p { margin: 4px 0 0; font-size: 16px; }
+
+    .panel { padding: 16px 18px 18px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      align-items: end;
+      justify-content: space-between;
+      margin: 14px 0;
+    }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .switch { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+
+    .switch button, .download {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .switch button {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+
+    .switch button[aria-pressed="true"] {
+      background: var(--accent);
+      color: white;
+    }
+
+    select {
+      font: inherit;
+      font-size: 15px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: white;
+      min-width: 180px;
+    }
+
+    .download {
+      background: var(--accent);
+      color: white;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 15px;
+    }
+
+    .download:focus-visible, .switch button:focus-visible, select:focus-visible {
+      outline: 3px solid #8fb4d4;
+      outline-offset: 2px;
+    }
+
+    .counts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .count {
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--accent-soft);
+    }
+
+    .count span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .count strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 32px;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+    }
+
+    .count.late { background: var(--late-bg); }
+    .count.late strong { color: var(--late); }
+    .count.sick { background: var(--sick-bg); }
+    .count.sick strong { color: var(--sick); }
+    .count.miss { background: var(--miss-bg); }
+    .count.miss strong { color: var(--miss); }
+    .count.ok { background: var(--ok-bg); }
+    .count.ok strong { color: var(--ok); }
+
+    .table-wrap { overflow-x: auto; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.95rem;
+      font-size: 14px;
+    }
+
+    caption {
+      text-align: left;
+      font-weight: 650;
+      margin-bottom: 8px;
     }
 
     th, td {
       text-align: left;
       padding: 10px 8px;
       border-bottom: 1px solid var(--line);
-      vertical-align: top;
+      white-space: nowrap;
     }
 
-    th {
+    th { font-size: 12px; color: var(--muted); font-weight: 650; }
+
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 13px;
+    }
+
+    .badge.late { background: var(--late-bg); color: var(--late); }
+    .badge.sick { background: var(--sick-bg); color: var(--sick); }
+    .badge.miss { background: var(--miss-bg); color: var(--miss); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+
+    .note, .status, .empty {
+      margin: 12px 0 0;
       color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 14px;
     }
 
-    td.num { font-variant-numeric: tabular-nums; font-weight: 650; }
-
-    .empty-cell { color: var(--warn); font-weight: 700; }
-
-    .rules, .hint {
-      margin-top: 16px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .explore {
-      margin-top: 18px;
-    }
-
-    button {
-      font: inherit;
-      font-weight: 650;
-      color: var(--teal);
-      background: var(--teal-soft);
-      border: 1px solid #b7d4d2;
-      border-radius: 8px;
-      padding: 8px 14px;
-      cursor: pointer;
-    }
-
-    .explore h2 {
-      margin: 14px 0 6px;
-      font-size: 1.15rem;
-    }
+    .status { color: var(--accent); min-height: 1.2em; }
 
     @media (max-width: 800px) {
-      .reports { grid-template-columns: 1fr; }
-      .controls { align-items: flex-start; flex-direction: column; }
+      header { flex-direction: column; align-items: flex-start; }
+      .settings, .counts { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
 <body>
-  <main>
+  <div class="wrap">
     <header>
-      <h1>HR Absence Report</h1>
-      <p class="month">November 2026 (sample)</p>
+      <div>
+        <h1>Monthly Absence Report</h1>
+        <p class="sub">For HR review</p>
+      </div>
+      <p class="month">Sample month: March 2026</p>
     </header>
 
-    <div class="controls">
-      <label for="department">Choose a department</label>
-      <select id="department">
-        <option value="all">All departments</option>
-        <option value="Finance">Finance</option>
-        <option value="Admin">Admin</option>
-      </select>
-    </div>
-
-    <div class="reports">
-      <section aria-labelledby="sick-title">
-        <h2 id="sick-title">Sick leave report</h2>
-        <div id="sick-banner" class="banner" hidden>None this month</div>
-        <div id="sick-report"></div>
-      </section>
-      <section aria-labelledby="late-title">
-        <h2 id="late-title">Late report</h2>
-        <div id="late-banner" class="banner" hidden>None this month</div>
-        <div id="late-report"></div>
-      </section>
-    </div>
-
-    <div class="explore">
-      <button type="button" id="explore-btn">Explore late staff</button>
-      <div id="explore-panel" hidden>
-        <h2>Late staff details</h2>
-        <p class="hint">Late minutes are the minutes still late after the 30-minute grace. Sick leave days are the total sick-leave days in this sample month.</p>
-        <div id="explore-body"></div>
+    <section class="settings" aria-label="Sample settings">
+      <div>
+        <h2>Sample settings</h2>
+        <p>Office hours 09:00–18:00</p>
       </div>
-    </div>
+      <div>
+        <h2>Grace period</h2>
+        <p>15 minutes on clock-in. At or before 09:15 is on time.</p>
+      </div>
+    </section>
 
-    <p class="rules">
-      Office hours are 9:00am to 6:00pm. A clock-in at 9:01am or later is late.
-      Each person has 30 minutes of grace, deducted at the end of the month.
-    </p>
-  </main>
+    <section class="panel">
+      <div class="toolbar">
+        <div class="controls">
+          <div>
+            <label id="report-label">Report</label>
+            <div class="switch" role="group" aria-labelledby="report-label">
+              <button type="button" id="btn-absence" aria-pressed="true">Absence report</button>
+              <button type="button" id="btn-sick" aria-pressed="false">Sick leave report</button>
+            </div>
+          </div>
+          <div>
+            <label for="department">Department</label>
+            <select id="department">
+              <option value="all">All departments</option>
+              <option value="Finance">Finance</option>
+              <option value="People Team">People Team</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="download" id="download">Download CSV</button>
+      </div>
+
+      <div class="counts" aria-live="polite">
+        <div class="count late"><span>Late</span><strong id="count-late">0</strong></div>
+        <div class="count sick"><span>Sick leave</span><strong id="count-sick">0</strong></div>
+        <div class="count miss"><span>Missing record</span><strong id="count-miss">0</strong></div>
+        <div class="count ok"><span>On time</span><strong id="count-ok">0</strong></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption id="table-caption">Absence report</caption>
+          <thead>
+            <tr>
+              <th scope="col">Staff ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Department</th>
+              <th scope="col">Grading</th>
+              <th scope="col">Date</th>
+              <th scope="col">Clock-in</th>
+              <th scope="col">Result</th>
+              <th scope="col">Minutes late</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden>No rows for this department. Choose All departments or another department.</p>
+      <p class="note">Missing record is listed on its own. It is left out of the Late and Sick leave counts.</p>
+      <p class="status" id="status" role="status"></p>
+    </section>
+  </div>
 
   <script>
-    const GRACE_MINUTES = 30;
-    const OFFICE_START = 9 * 60;
-    const LATE_FROM = 9 * 60 + 1;
-    const DAYS = ["2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06"];
-    const HOLIDAYS = new Set(["2026-11-04"]);
+    const GRACE_MINUTES = 15;
+    const START_MINUTES = 9 * 60;
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-    const PEOPLE = [
-      { id: "F001", name: "Amy Chan", department: "Finance" },
-      { id: "F002", name: "Ben Lee", department: "Finance" },
-      { id: "F003", name: "Cara Ng", department: "Finance" },
-      { id: "F004", name: "Dan Ho", department: "Finance" },
-      { id: "F005", name: "Eva Mok", department: "Finance" },
-      { id: "A001", name: "Fiona Poon", department: "Admin" },
-      { id: "A002", name: "Greg Sze", department: "Admin" },
-      { id: "A003", name: "Helen Yip", department: "Admin" }
+    const ROWS = [
+      { id: "S-1001", name: "Sam Lee", department: "Finance", grading: "Grade 2", date: "2026-03-03", clockIn: "09:10", leave: "" },
+      { id: "S-1001", name: "Sam Lee", department: "Finance", grading: "Grade 2", date: "2026-03-04", clockIn: "09:40", leave: "" },
+      { id: "S-1002", name: "Mia Chen", department: "Finance", grading: "Grade 3", date: "2026-03-03", clockIn: "", leave: "sick" },
+      { id: "S-1002", name: "Mia Chen", department: "Finance", grading: "Grade 3", date: "2026-03-04", clockIn: "", leave: "" },
+      { id: "S-1003", name: "Jo Patel", department: "People Team", grading: "Grade 2", date: "2026-03-03", clockIn: "09:00", leave: "" },
+      { id: "S-1003", name: "Jo Patel", department: "People Team", grading: "Grade 2", date: "2026-03-04", clockIn: "10:05", leave: "" },
+      { id: "S-1004", name: "Ren Wu", department: "People Team", grading: "Grade 1", date: "2026-03-03", clockIn: "09:20", leave: "" },
+      { id: "S-1004", name: "Ren Wu", department: "People Team", grading: "Grade 1", date: "2026-03-04", clockIn: "", leave: "sick" }
     ];
 
-    const EXCEPTIONS = {
-      F001: { "2026-11-03": { clockIn: "09:20" }, "2026-11-06": { clockIn: "09:16" } },
-      F002: { "2026-11-03": { clockIn: "09:25" } },
-      F003: { "2026-11-05": { sickLeave: true } },
-      F004: { "2026-11-02": { clockIn: "09:40" }, "2026-11-06": { sickLeave: true } },
-      A002: { "2026-11-03": { clockIn: "09:20" }, "2026-11-05": { clockIn: "09:10" } }
-    };
+    const state = { report: "absence", department: "all" };
 
-    function minutes(clockIn) {
-      const parts = clockIn.split(":");
-      return Number(parts[0]) * 60 + Number(parts[1]);
+    function formatDate(iso) {
+      const parts = iso.split("-").map(Number);
+      return parts[2] + " " + MONTHS[parts[1] - 1] + " " + parts[0];
     }
 
-    function daysFor(id) {
-      const extra = EXCEPTIONS[id] || {};
-      return DAYS.map(function (date) {
-        const note = extra[date] || {};
-        const holiday = HOLIDAYS.has(date);
-        return {
-          date: date,
-          publicHoliday: holiday,
-          sickLeave: !!note.sickLeave,
-          clockIn: holiday || note.sickLeave ? "" : (note.clockIn || "09:00")
-        };
-      });
-    }
-
-    function lateMinutes(day) {
-      if (day.publicHoliday || day.sickLeave || !day.clockIn) return 0;
-      const arrived = minutes(day.clockIn);
-      if (arrived < LATE_FROM) return 0;
-      return arrived - OFFICE_START;
-    }
-
-    function personResult(person) {
-      const days = daysFor(person.id);
-      const totalLate = days.reduce(function (sum, day) {
-        return sum + lateMinutes(day);
-      }, 0);
-      const afterGrace = totalLate - GRACE_MINUTES;
-      const sickDays = days.filter(function (day) { return day.sickLeave; }).length;
-      return {
-        name: person.name,
-        department: person.department,
-        late: afterGrace > 0,
-        lateMinutes: afterGrace > 0 ? afterGrace : 0,
-        sickDays: sickDays,
-        sick: sickDays > 0
-      };
-    }
-
-    const RESULTS = PEOPLE.map(personResult);
-
-    function rowsFor(department) {
-      const names = department === "all"
-        ? ["Finance", "Admin"]
-        : [department];
-      return names.map(function (name) {
-        const people = RESULTS.filter(function (person) {
-          return person.department === name;
-        });
-        return {
-          department: name,
-          total: people.length,
-          sick: people.filter(function (person) { return person.sick; }).length,
-          late: people.filter(function (person) { return person.late; }).length
-        };
-      });
-    }
-
-    function percent(count, total) {
-      if (!total || count === 0) return "None this month";
-      return Math.round((count / total) * 100) + "%";
-    }
-
-    function countText(count) {
-      return count === 0 ? "None this month" : String(count);
-    }
-
-    function drawTable(rows, countKey, countLabel) {
-      const head = "<tr><th>Department</th><th>Total staff</th><th>" + countLabel + "</th><th>Percentage</th></tr>";
-      const body = rows.map(function (row) {
-        const count = row[countKey];
-        const countClass = count === 0 ? "empty-cell" : "num";
-        const percentClass = count === 0 ? "empty-cell" : "num";
-        return "<tr><td>" + row.department + "</td><td class=\"num\">" + row.total + "</td><td class=\"" + countClass + "\">" + countText(count) + "</td><td class=\"" + percentClass + "\">" + percent(count, row.total) + "</td></tr>";
-      }).join("");
-      return "<table><thead>" + head + "</thead><tbody>" + body + "</tbody></table>";
-    }
-
-    let exploring = false;
-
-    function lateStaffFor(department) {
-      return RESULTS.filter(function (person) {
-        return person.late && (department === "all" || person.department === department);
-      });
-    }
-
-    function drawDetails(department) {
-      const people = lateStaffFor(department);
-      const body = document.getElementById("explore-body");
-      if (!people.length) {
-        body.innerHTML = "<p class=\"empty-cell\">None this month</p>";
-        return;
+    function classify(row) {
+      if (row.leave === "sick") {
+        return { result: "Sick leave", minutes: "", clockIn: "" };
       }
-      const rows = people.map(function (person) {
-        return "<tr><td>" + person.name + "</td><td>" + person.department + "</td><td class=\"num\">" + person.lateMinutes + "</td><td class=\"num\">" + person.sickDays + "</td></tr>";
-      }).join("");
-      body.innerHTML = "<table><thead><tr><th>Staff name</th><th>Department</th><th>Late minutes</th><th>Sick leave days</th></tr></thead><tbody>" + rows + "</tbody></table>";
+      if (!row.clockIn) {
+        return { result: "Missing record", minutes: "", clockIn: "" };
+      }
+      const bits = row.clockIn.split(":").map(Number);
+      const fromStart = bits[0] * 60 + bits[1] - START_MINUTES;
+      if (fromStart <= GRACE_MINUTES) {
+        return { result: "On time", minutes: "", clockIn: row.clockIn };
+      }
+      return { result: "Late", minutes: String(fromStart), clockIn: row.clockIn };
     }
 
-    function show(department) {
-      const rows = rowsFor(department);
-      const sickEmpty = rows.every(function (row) { return row.sick === 0; });
-      const lateEmpty = rows.every(function (row) { return row.late === 0; });
-      document.getElementById("sick-banner").hidden = !sickEmpty;
-      document.getElementById("late-banner").hidden = !lateEmpty;
-      document.getElementById("sick-report").innerHTML = drawTable(rows, "sick", "Staff who took sick leave");
-      document.getElementById("late-report").innerHTML = drawTable(rows, "late", "Late staff");
-      if (exploring) drawDetails(department);
+    function currentRows() {
+      return ROWS.map(function (row) {
+        const judged = classify(row);
+        return {
+          id: row.id,
+          name: row.name,
+          department: row.department,
+          grading: row.grading,
+          date: row.date,
+          clockIn: judged.clockIn,
+          result: judged.result,
+          minutes: judged.minutes
+        };
+      }).filter(function (row) {
+        if (state.department !== "all" && row.department !== state.department) return false;
+        if (state.report === "sick" && row.result !== "Sick leave") return false;
+        return true;
+      });
     }
+
+    function reportName() {
+      return state.report === "sick" ? "Sick leave report" : "Absence report";
+    }
+
+    function departmentName() {
+      return state.department === "all" ? "All departments" : state.department;
+    }
+
+    function badgeClass(result) {
+      if (result === "Late") return "late";
+      if (result === "Sick leave") return "sick";
+      if (result === "Missing record") return "miss";
+      return "ok";
+    }
+
+    function cell(text) {
+      const el = document.createElement("td");
+      el.textContent = text;
+      return el;
+    }
+
+    function render() {
+      const rows = currentRows();
+      const counts = { "Late": 0, "Sick leave": 0, "Missing record": 0, "On time": 0 };
+      rows.forEach(function (row) { counts[row.result] += 1; });
+
+      document.getElementById("count-late").textContent = counts["Late"];
+      document.getElementById("count-sick").textContent = counts["Sick leave"];
+      document.getElementById("count-miss").textContent = counts["Missing record"];
+      document.getElementById("count-ok").textContent = counts["On time"];
+      document.getElementById("table-caption").textContent = reportName() + " · " + departmentName();
+      document.getElementById("btn-absence").setAttribute("aria-pressed", state.report === "absence" ? "true" : "false");
+      document.getElementById("btn-sick").setAttribute("aria-pressed", state.report === "sick" ? "true" : "false");
+
+      const body = document.getElementById("rows");
+      body.replaceChildren();
+      rows.forEach(function (row) {
+        const tr = document.createElement("tr");
+        tr.appendChild(cell(row.id));
+        tr.appendChild(cell(row.name));
+        tr.appendChild(cell(row.department));
+        tr.appendChild(cell(row.grading));
+        tr.appendChild(cell(formatDate(row.date)));
+        tr.appendChild(cell(row.clockIn));
+        const resultCell = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = "badge " + badgeClass(row.result);
+        badge.textContent = row.result;
+        resultCell.appendChild(badge);
+        tr.appendChild(resultCell);
+        tr.appendChild(cell(row.minutes));
+        body.appendChild(tr);
+      });
+
+      document.getElementById("empty").hidden = rows.length > 0;
+    }
+
+    function csvName() {
+      const reportSlug = state.report === "sick" ? "sick-leave-report" : "absence-report";
+      const deptSlug = state.department === "all" ? "all" : state.department.toLowerCase().replace(/\s+/g, "-");
+      return reportSlug + "-2026-03-" + deptSlug + ".csv";
+    }
+
+    function toCsv(rows) {
+      const header = ["Staff ID", "Name", "Department", "Grading", "Date", "Clock-in", "Result", "Minutes late"];
+      const lines = [header].concat(rows.map(function (row) {
+        return [row.id, row.name, row.department, row.grading, formatDate(row.date), row.clockIn, row.result, row.minutes];
+      }));
+      return lines.map(function (line) {
+        return line.map(function (value) {
+          const text = String(value);
+          if (/[",\n]/.test(text)) return '"' + text.replace(/"/g, '""') + '"';
+          return text;
+        }).join(",");
+      }).join("\r\n");
+    }
+
+    document.getElementById("btn-absence").addEventListener("click", function () {
+      state.report = "absence";
+      document.getElementById("status").textContent = "";
+      render();
+    });
+
+    document.getElementById("btn-sick").addEventListener("click", function () {
+      state.report = "sick";
+      document.getElementById("status").textContent = "";
+      render();
+    });
 
     document.getElementById("department").addEventListener("change", function (event) {
-      show(event.target.value);
+      state.department = event.target.value;
+      document.getElementById("status").textContent = "";
+      render();
     });
 
-    document.getElementById("explore-btn").addEventListener("click", function () {
-      exploring = !exploring;
-      document.getElementById("explore-panel").hidden = !exploring;
-      this.textContent = exploring ? "Hide late staff details" : "Explore late staff";
-      if (exploring) drawDetails(document.getElementById("department").value);
+    document.getElementById("download").addEventListener("click", function () {
+      const rows = currentRows();
+      const blob = new Blob([toCsv(rows)], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = csvName();
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      document.getElementById("status").textContent = "CSV downloaded for the " + reportName() + ", " + departmentName() + ", March 2026.";
     });
 
-    show("all");
+    render();
   </script>
 </body>
 </html>
