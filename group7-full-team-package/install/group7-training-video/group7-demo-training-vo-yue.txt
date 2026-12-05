@@ -1,0 +1,26 @@
+歡迎參加 Workforce Attendance Hub 培訓。<#0.35#>
+呢個係 Group 7 工作坊原型，用二零二六年十月示範資料，只係俾大家試用同學習，唔係正式系統。<#0.5#>
+
+所有人會收到同一個壓縮檔，group-seven-full-team-package。<#0.35#>
+隨便解壓去邊都得。<#0.35#>
+
+跟住係最重要一條規矩：<#0.25#>唔好直接雙擊個儀表板 HTML 檔。<#0.35#>
+如果咁開，統計圖同快速連結會壞。<#0.35#>一定要先行本機示範伺服器。<#0.5#>
+
+打開 demo 資料夾。<#0.25#>
+Mac 就雙擊 start-demo-mac.command；<#0.25#>
+Windows 就雙擊 start-demo-windows.bat。<#0.35#>
+個視窗要保持開住。<#0.35#>
+之後用 Chrome、Edge 或者 Safari，開 localhost 八七六五端口，再開 group7-monthly-absence-report-prototype 嗰個 html 頁。<#0.5#>
+
+用示範帳號登入。<#0.35#>
+HR 管理員係 hr@demo.local，密碼 demo123，然後撳 Load demo data 載入資料。<#0.35#>
+部門主管用自己部門嘅 email 登入，示範資料會自動載入。<#0.35#>
+可以試 Dashboard criteria 篩選、下載 CSV、睇統計圖、同登入之後先會見到嘅快速連結 ticker。<#0.35#>
+如果統計圖彈唔出嚟，記得允許 localhost 彈出視窗。<#0.5#>
+
+如果出問題，檢查下係咪用 localhost 而唔係 file 開頭嗰種網址，<#0.25#>
+伺服器係咪喺 demo 資料夾開，<#0.25#>
+同你有冇登入先見到 ticker。<#0.35#>
+詳細可以睇 zip 入面嘅 TROUBLESHOOTING，或者團隊使用指南。<#0.35#>想嘅話可以裝 Cursor skill 叫 Agent 幫手。<#0.35#>
+多謝試用，歡迎將意見回覆產品團隊：你嘅角色、邊個畫面、邊啲一定要改、邊啲係加分項就得。

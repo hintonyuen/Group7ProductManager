@@ -1,0 +1,2738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WorkForce Attendance Hub</title>
+  <style>
+    :root {
+      --navy: #1a2b4a;
+      --teal: #0d9488;
+      --gold: #c9a227;
+      --bone: #f5f2eb;
+      --border: #d4cfc4;
+      --danger: #b91c1c;
+      --ok: #047857;
+    }
+  * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bone);
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    header h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+    .brand-logo {
+      height: 52px;
+      width: auto;
+      background: transparent;
+      display: block;
+    }
+    .login-logo { height: 88px; margin: 0 auto 0.75rem; }
+    .hk-climate-bar {
+      background: linear-gradient(90deg, #0f766e 0%, var(--teal) 40%, #0d9488 100%);
+      color: #fff;
+      padding: 0.45rem 1.25rem;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .hk-climate-bar .hk-climate-tag {
+      background: rgba(0, 0, 0, 0.15);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      color: #fef9e8;
+    }
+    #hkWeatherText { flex: 1; min-width: 12rem; line-height: 1.4; }
+    .dept-ticker {
+      background: linear-gradient(90deg, #14243d 0%, var(--navy) 50%, #14243d 100%);
+      color: #e5e7eb;
+      overflow: hidden;
+      border-bottom: 2px solid var(--gold);
+    }
+    .dept-ticker.hidden { display: none; }
+    .dept-ticker-label {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      padding: 0.5rem 0.75rem;
+      background: rgba(0, 0, 0, 0.2);
+    }
+    .dept-ticker-viewport {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      flex: 1;
+      min-width: 0;
+    }
+    .dept-ticker-row { display: flex; align-items: stretch; }
+    .dept-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: dept-ticker-scroll 48s linear infinite;
+    }
+    .dept-ticker-track:hover { animation-play-state: paused; }
+    .dept-ticker-chunk {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.55rem 1.5rem 0.55rem 0;
+      white-space: nowrap;
+      font-size: 0.88rem;
+    }
+    .dept-ticker-chunk a {
+      color: #fafafa;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid var(--teal);
+    }
+    .dept-ticker-chunk a:hover { color: var(--gold); border-color: var(--gold); }
+    .dept-ticker-sep { opacity: 0.45; margin: 0 0.65rem; }
+    @keyframes dept-ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dept-ticker-track { animation: none; flex-wrap: wrap; }
+      .dept-ticker-chunk + .dept-ticker-chunk[aria-hidden="true"] { display: none; }
+    }
+    header .badge {
+      background: var(--teal);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    main { max-width: 1080px; margin: 0 auto; padding: 1.25rem; }
+    section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    section h2 {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.5rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.75rem 1rem;
+    }
+    label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; font-weight: 500; }
+    select {
+      padding: 0.45rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    input[type="number"], input[type="time"], input[type="month"], input[type="date"], input[type="text"] {
+      padding: 0.45rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+    .file-row {
+      display: grid;
+      grid-template-columns: auto auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .file-row > span:first-child { font-weight: 500; font-size: 0.9rem; white-space: nowrap; }
+    .file-picker {
+      display: inline-flex;
+      margin: 0;
+      cursor: pointer;
+    }
+    .file-picker-btn {
+      display: inline-block;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 4px;
+      background: #e5e7eb;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .file-picker:focus-within .file-picker-btn {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+    .file-picker input[type="file"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .file-row .status {
+      white-space: nowrap;
+      text-align: right;
+      font-size: 0.78rem;
+      line-height: 1.25;
+      min-width: 0;
+    }
+    .status { font-size: 0.85rem; color: #4b5563; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--danger); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .analysis-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      background: var(--bone);
+    }
+    .analysis-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+    .analysis-peak {
+      margin: 0 0 0.65rem;
+      font-size: 1.05rem;
+      font-weight: 650;
+      color: var(--navy);
+    }
+    .analysis-peak span {
+      display: block;
+      margin-top: 0.15rem;
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+    .analysis-row {
+      display: grid;
+      grid-template-columns: 8.5rem 1fr auto;
+      gap: 0.4rem;
+      align-items: center;
+      font-size: 0.78rem;
+      margin-bottom: 0.35rem;
+    }
+    .analysis-bar {
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .analysis-bar i {
+      display: block;
+      height: 100%;
+      background: var(--teal);
+      border-radius: 99px;
+    }
+    .analysis-card.late .analysis-bar i { background: #be185d; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 0.6rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    button.primary { background: var(--teal); color: #fff; }
+    button.primary:disabled { background: #9ca3af; cursor: not-allowed; }
+    button.secondary { background: var(--navy); color: #fff; }
+    button.ghost { background: #e5e7eb; color: var(--navy); }
+    .banner {
+      display: none;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+    .banner.show { display: block; }
+    .banner.error { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .banner.warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .banner.success { background: #ecfdf5; color: var(--ok); border: 1px solid #a7f3d0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.6rem;
+      text-align: left;
+    }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    .ledger-table-scroller {
+      overflow: auto;
+      max-height: min(70vh, 560px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .ledger-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 0;
+    }
+    .ledger-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+    .ledger-table thead th.sortable {
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .ledger-table thead th.sortable:hover,
+    .ledger-table thead th.sortable:focus-visible {
+      background: #243656;
+      outline: 2px solid var(--gold);
+      outline-offset: -2px;
+    }
+    .ledger-table thead th .sort-ind {
+      display: inline-block;
+      margin-left: 0.25rem;
+      font-size: 0.72em;
+      opacity: 0.35;
+      vertical-align: middle;
+    }
+    .ledger-table thead th.sort-active .sort-ind {
+      opacity: 1;
+      color: var(--gold);
+    }
+    tr:nth-child(even) { background: #faf9f7; }
+    tr.row-flag-late { background: #fffbeb !important; }
+    tr.row-flag-early { background: #fff7ed !important; }
+    tr.row-flag-absent { background: #ecfdf5 !important; }
+    tr.row-flag-noclock { background: #f3f4f6 !important; }
+    tr.row-flag-noclock td.highlight-noclock {
+      color: #1f2937;
+      font-weight: 700;
+      background: #e5e7eb;
+    }
+    tr.row-flag-late td.highlight-late,
+    td.highlight-late { color: #b91c1c; font-weight: 700; background: #fee2e2; }
+    tr.row-flag-early td.highlight-early,
+    td.highlight-early { color: #c2410c; font-weight: 700; background: #ffedd5; }
+    td.highlight-absent { color: #047857; font-weight: 700; background: #d1fae5; }
+    .swipe-legend { font-size: 0.78rem; color: #6b7280; margin: 0.5rem 0 0.75rem; }
+    .swipe-legend span { display: inline-block; margin-right: 1rem; padding: 0.15rem 0.45rem; border-radius: 3px; }
+    .swipe-legend .lg-late { background: #fee2e2; color: #b91c1c; font-weight: 600; }
+    .swipe-legend .lg-early { background: #ffedd5; color: #c2410c; font-weight: 600; }
+    .swipe-legend .lg-absent { background: #d1fae5; color: #047857; font-weight: 600; }
+    .criteria-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.65rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 6px;
+      padding: 0.65rem 1rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: #374151;
+    }
+    .criteria-panel-title {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .criteria-chip strong {
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .criteria-sep {
+      color: #9ca3af;
+      user-select: none;
+    }
+    .demo-load-info {
+      margin: 0.75rem 0 0;
+      padding: 0.65rem 0.85rem;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: #065f46;
+    }
+    .demo-load-info code {
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+    }
+    .empty-preview { color: #6b7280; font-style: italic; padding: 1rem 0; }
+    .holiday-list { margin-top: 0.5rem; }
+    .holiday-list li { font-size: 0.85rem; }
+    footer.note {
+      font-size: 0.8rem;
+      color: #6b7280;
+      text-align: center;
+      padding: 1rem;
+    }
+    .hidden { display: none !important; }
+  #loginView {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.25rem, 4vh, 2.5rem) 1.5rem clamp(2rem, 6vh, 3rem);
+      background: linear-gradient(160deg, var(--navy) 0%, #243b5c 42%, var(--bone) 42%);
+    }
+    .login-stack {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .login-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+      padding: 2rem;
+      width: 100%;
+      max-width: 520px;
+      border: 1px solid var(--border);
+    }
+    .login-card h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.35rem;
+      color: var(--navy);
+    }
+    .login-card .subtitle {
+      margin: 0 0 1.5rem;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+    .login-card label { margin-bottom: 1rem; }
+    .login-card input[type="email"],
+    .login-card input[type="password"] {
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    .login-hint {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+    .login-hint code { font-size: 0.78rem; background: #f3f4f6; padding: 0.1rem 0.35rem; border-radius: 3px; }
+    .demo-accounts-wrap {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .demo-accounts-wrap h2 {
+      margin: 0 0 0.65rem;
+      font-size: 0.9rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+  .demo-accounts-wrap .demo-note { margin: 0 0 0.5rem; font-size: 0.78rem; color: #6b7280; }
+    .demo-accounts-table {
+      width: 100%;
+      font-size: 0.75rem;
+      border-collapse: collapse;
+    }
+    .demo-accounts-table th,
+    .demo-accounts-table td {
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.45rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .demo-accounts-table th {
+      background: #f8f7f4;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .demo-accounts-table .cred {
+      font-family: ui-monospace, monospace;
+      font-size: 0.72rem;
+      word-break: break-all;
+    }
+    .demo-accounts-table button.use-demo {
+      padding: 0.25rem 0.45rem;
+      font-size: 0.72rem;
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    header .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    header button.logout {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div id="loginView" aria-label="Group 7 sign in">
+    <div class="login-stack">
+    <img class="brand-logo login-logo" src="group7-company-logo.svg" alt="Group 7" />
+    <div class="login-card" role="form" aria-labelledby="login-title">
+      <h1 id="login-title">Sign in</h1>
+      <p class="subtitle">Group 7 · WorkForce Attendance Hub — time records, leave &amp; team insights</p>
+      <div id="loginBanner" class="banner" role="alert"></div>
+      <label>Email
+        <input type="email" id="loginEmail" autocomplete="username" placeholder="you@company.com" />
+      </label>
+      <label>Password
+        <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Password" />
+      </label>
+      <button type="button" class="primary" id="loginBtn" style="width:100%; margin-top:0.25rem;">Sign in</button>
+      <div class="demo-accounts-wrap" id="demoAccountsWrap">
+        <h2>Demo login credentials</h2>
+        <p class="demo-note">Prototype only — passwords are visible for workshop use.</p>
+        <div id="demoAccountsTable" aria-live="polite"></div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div id="appView" class="hidden">
+  <header>
+    <div class="brand">
+      <img class="brand-logo" src="group7-company-logo.svg" alt="Group 7" />
+      <h1>WorkForce Attendance Hub</h1>
+    </div>
+    <div class="user-bar">
+      <span class="badge" id="roleBadge">HR workspace</span>
+      <span id="userLabel" style="font-size:0.9rem;"></span>
+      <button type="button" class="logout" id="logoutBtn">Sign out</button>
+    </div>
+  </header>
+  <div id="hkClimateBar" class="hk-climate-bar" role="status" aria-live="polite">
+    <span class="hk-climate-tag">HK climate</span>
+    <span id="hkWeatherText">Sign in to load today’s Hong Kong weather for your login date.</span>
+  </div>
+  <div id="deptHeadTicker" class="dept-ticker hidden" role="region" aria-label="Company quick links">
+    <div class="dept-ticker-row">
+      <span class="dept-ticker-label">Quick links</span>
+      <div class="dept-ticker-viewport">
+        <div class="dept-ticker-track" id="deptHeadTickerTrack"></div>
+      </div>
+    </div>
+  </div>
+  <main>
+    <div id="banner" class="banner" role="alert"></div>
+
+    <section id="sectionPolicy" aria-labelledby="policy-heading">
+      <h2 id="policy-heading">Policy &amp; holidays</h2>
+      <input type="month" id="reportMonth" value="2026-10" hidden aria-hidden="true" tabindex="-1" />
+      <p class="status">Office: <strong>09:00–13:00</strong> and <strong>14:00–18:00</strong>. Grace <strong>15 min</strong> applies to <strong>morning clock in</strong> (late after 09:00) and to <strong>clock out</strong> (early if before 13:00 / 18:00 minus grace). Afternoon clock in is not counted as late.</p>
+      <div class="grid">
+        <label>Office start
+          <input type="time" id="officeStart" value="09:00" />
+        </label>
+        <label>Office end
+          <input type="time" id="officeEnd" value="18:00" />
+        </label>
+        <label>Lunch start
+          <input type="time" id="lunchStart" value="13:00" />
+        </label>
+        <label>Lunch end
+          <input type="time" id="lunchEnd" value="14:00" />
+        </label>
+        <label>Grace (minutes)
+          <input type="number" id="grace" min="0" max="60" value="15" />
+        </label>
+      </div>
+      <p class="status" style="margin-top: 0.75rem;">Public holidays are set via <strong>Public holidays CSV</strong> under Data import (<code>date</code>, <code>holiday_name</code>) or included with <strong>Load demo data</strong>. They apply to the register but are not listed here.</p>
+    </section>
+
+    <section id="sectionSchedule" aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">Scheduled job</h2>
+      <p class="status">HR Admin decides when this browser reloads workshop demo data from <code>group7-oct2026-sample/</code>. Each run <strong>replaces</strong> the dataset in memory. The tab must stay open. Settings are saved on this computer for every sign-in.</p>
+      <div class="grid">
+        <label>Status
+          <select id="scheduleEnabled">
+            <option value="on">On</option>
+            <option value="off">Off</option>
+          </select>
+        </label>
+        <label>Frequency
+          <select id="scheduleFrequency">
+            <option value="daily">Every day</option>
+            <option value="weekdays">Weekdays only</option>
+          </select>
+        </label>
+        <label>Run time
+          <input type="time" id="scheduleTime" value="00:00" />
+        </label>
+      </div>
+      <div class="actions">
+        <button type="button" class="secondary" id="saveScheduleBtn">Save schedule</button>
+      </div>
+      <p class="status" id="dailyReloadHint" style="margin-top:0.75rem;"></p>
+    </section>
+
+    <section id="sectionImport" aria-labelledby="import-heading">
+      <h2 id="import-heading">Data import</h2>
+      <p class="status">Workshop demo — <strong>Load demo data</strong> pulls CSVs now. The <strong>scheduled job</strong> above can repeat that load. Serve this page over HTTP (see <code>output/START-DEMO-SERVER.md</code>). You can also pick CSVs manually below.</p>
+      <div class="file-row">
+        <span>Staff CSV</span>
+        <label class="file-picker">
+          <span class="file-picker-btn">Choose CSV</span>
+          <input type="file" id="staffFile" accept=".csv,text/csv" />
+        </label>
+        <span class="status" id="staffStatus">No file</span>
+      </div>
+      <div class="file-row">
+        <span>Attendance CSV</span>
+        <label class="file-picker">
+          <span class="file-picker-btn">Choose CSV</span>
+          <input type="file" id="attendanceFile" accept=".csv,text/csv" />
+        </label>
+        <span class="status" id="attendanceStatus">No file</span>
+      </div>
+      <div class="file-row">
+        <span>Leave CSV</span>
+        <label class="file-picker">
+          <span class="file-picker-btn">Choose CSV</span>
+          <input type="file" id="leaveFile" accept=".csv,text/csv" />
+        </label>
+        <span class="status" id="leaveStatus">Optional</span>
+      </div>
+      <div class="file-row">
+        <span>Public holidays CSV</span>
+        <label class="file-picker">
+          <span class="file-picker-btn">Choose CSV</span>
+          <input type="file" id="holidaysFile" accept=".csv,text/csv" />
+        </label>
+        <span class="status" id="holidaysStatus">No file</span>
+      </div>
+      <div class="actions">
+        <button type="button" class="ghost" id="loadDemo">Load demo data (on demand)</button>
+      </div>
+      <p class="demo-load-info hidden" id="demoLoadInfo" aria-live="polite"></p>
+    </section>
+
+    <section id="sectionReportFilters" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Dashboard criteria</h2>
+      <p class="status">Filter the daily register by <strong>period</strong> (single month or <strong>whole year</strong>), <strong>department</strong>, <strong>team member</strong>, and <strong>record type</strong> (after data is loaded).</p>
+      <div class="grid">
+        <label>Report period
+          <select id="filterReportPeriod" disabled>
+            <option value="">—</option>
+          </select>
+        </label>
+        <label>Department
+          <select id="filterDepartment" disabled>
+            <option value="">All departments</option>
+          </select>
+        </label>
+        <label>Team member
+          <select id="filterTeamMember" disabled>
+            <option value="">All team members</option>
+          </select>
+        </label>
+        <label>Report to browse
+          <select id="filterReportType" disabled>
+            <option value="all" selected>All records</option>
+            <option value="late">Late</option>
+            <option value="early_out">Early out</option>
+            <option value="sick">Sick leave</option>
+            <option value="exceptions">All exceptions (late, early out, sick)</option>
+            <option value="no_clock">No clock records</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section aria-labelledby="results-heading">
+      <h2 id="results-heading">Results</h2>
+      <div id="resultsCriteriaPanel" class="criteria-panel hidden" aria-live="polite">
+        <span class="criteria-panel-title">Selected criteria</span>
+        <span class="criteria-sep" aria-hidden="true">·</span>
+        <span class="criteria-chip"><strong>Period</strong> <span id="resultsCriteriaPeriod">—</span></span>
+        <span class="criteria-sep" aria-hidden="true">·</span>
+        <span class="criteria-chip"><strong>Department</strong> <span id="resultsCriteriaDepartment">—</span></span>
+        <span class="criteria-sep" aria-hidden="true">·</span>
+        <span class="criteria-chip"><strong>Team member</strong> <span id="resultsCriteriaMember">—</span></span>
+        <span class="criteria-sep" aria-hidden="true">·</span>
+        <span class="criteria-chip"><strong>Report to browse</strong> <span id="resultsCriteriaType">—</span></span>
+        <span class="criteria-sep" aria-hidden="true">·</span>
+        <span class="criteria-chip"><strong>Total records</strong> <span id="resultsRecordCount">—</span></span>
+      </div>
+      <div id="attendanceSection" style="margin-top:0.75rem;">
+        <h3 style="margin:0 0 0.75rem;font-size:0.95rem;color:var(--navy);">Daily attendance register</h3>
+        <p class="status" id="attendanceDetailNote">Late and absence are highlighted.</p>
+        <p class="swipe-legend"><span class="lg-late">Pink</span> Late · <span class="lg-early">Orange</span> early clock out (AM before lunch end / PM before office end, minus grace) · <span class="lg-absent">Absent row</span> planned leave (sick / annual) · <strong>Grey row</strong> No clock records (weekday, no swipe, not a holiday or approved leave)</p>
+        <div id="attendanceDetailWrap"></div>
+        <div class="actions" style="margin-top:0.75rem;">
+          <button type="button" class="secondary" id="downloadAttendanceCsvBtn" disabled>Download attendance (CSV)</button>
+          <button type="button" class="ghost" id="showStaffStatsBtn" disabled>View statistics chart</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sectionAnalysis" aria-labelledby="analysis-heading">
+      <h2 id="analysis-heading">Analysis</h2>
+      <p class="status">Uses the <strong>period</strong>, <strong>department</strong>, and <strong>team member</strong> above. The record-type filter does not change these results.</p>
+      <div class="analysis-grid" id="analysisBody">
+        <p class="empty-preview">Load data to see when sick leave and late arrivals peak.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="note">Workshop prototype · synthetic data only · Demo login (not for production)</footer>
+  </div>
+
+  <script>
+    const DEMO_USERS = [
+      { email: 'andrew.hrhead@demo.local', password: 'Group7-2026', role: 'dept_head', name: 'Andrew — HR Dept Head', department: 'HR', staff_id: null },
+      { email: 'sam.ithead@demo.local', password: 'Group7-IT', role: 'dept_head', name: 'Sam Cheng — IT Dept Head', department: 'IT', staff_id: 'E201' },
+      { email: 'fm.head@demo.local', password: 'Group7-FM', role: 'dept_head', name: 'Frank Lee — FM Dept Head', department: 'Facilities', staff_id: 'E301' },
+      { email: 'hr@demo.local', password: 'demo123', role: 'hr', name: 'HR Administrator', department: null, staff_id: null },
+      { email: 'finance.head@demo.local', password: 'demo123', role: 'dept_head', name: 'Patricia Cheung — Finance Dept Head', department: 'Finance', staff_id: 'E401' },
+    ];
+    const STORAGE_SESSION = 'group7_absence_session';
+    const STORAGE_SCHEDULE = 'group7_schedule_job';
+    const DEFAULT_SCHEDULE = { enabled: true, frequency: 'daily', time: '00:00' };
+    /** Dept head rolling banner — replace hrefs with your intranet URLs. */
+    const DEPT_HEAD_TICKER_LINKS = [
+      {
+        label: 'Staff shuttle bus schedule (sample)',
+        href: 'group7-shuttle-bus-schedule-sample.html',
+      },
+      {
+        label: 'Team member dining room — food menu (sample)',
+        href: 'group7-dining-food-menu-sample.html',
+      },
+      {
+        label: 'Internal vacancy (sample)',
+        href: 'group7-internal-vacancy-sample.html',
+      },
+      {
+        label: 'Internal Company Event',
+        href: 'group7-company-event-sample.html',
+      },
+    ];
+
+    function resolveDemoPageUrl(relativePath) {
+      try {
+        return new URL(relativePath, window.location.href).href;
+      } catch (e) {
+        return relativePath;
+      }
+    }
+
+    function demoPageLinkTarget() {
+      return location.protocol === 'file:' ? '_self' : '_blank';
+    }
+
+    function escapeAttr(text) {
+      return String(text ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderDeptHeadTicker() {
+      const track = document.getElementById('deptHeadTickerTrack');
+      if (!track) return;
+      const target = demoPageLinkTarget();
+      const rel = target === '_blank' ? 'noopener noreferrer' : '';
+      const linksHtml = DEPT_HEAD_TICKER_LINKS.map((link) => {
+        const href = resolveDemoPageUrl(link.href);
+        return (
+          `<a href="${escapeAttr(href)}" target="${target}"` +
+          (rel ? ` rel="${rel}"` : '') +
+          `>${link.label}</a>` +
+          '<span class="dept-ticker-sep" aria-hidden="true">◆</span>'
+        );
+      }).join('');
+      const chunk = `<div class="dept-ticker-chunk">${linksHtml}</div>`;
+      track.innerHTML = chunk + `<div class="dept-ticker-chunk" aria-hidden="true">${linksHtml}</div>`;
+    }
+
+    function renderDemoAccountsTable() {
+      const el = document.getElementById('demoAccountsTable');
+      if (!el) return;
+      const roleLabel = (u) => {
+        if (u.role === 'hr') return 'HR Admin';
+        return u.department ? `${u.department} Dept Head` : 'Dept Head';
+      };
+      const rows = DEMO_USERS.filter((u, i, arr) => arr.findIndex((x) => x.email === u.email) === i);
+      let html = '<table class="demo-accounts-table"><thead><tr>';
+      html += '<th>User name</th><th>Email (username)</th><th>Password</th><th>Role</th><th></th>';
+      html += '</tr></thead><tbody>';
+      for (const u of rows) {
+        html += '<tr>';
+        html += `<td>${u.name}</td>`;
+        html += `<td class="cred">${u.email}</td>`;
+        html += `<td class="cred">${u.password}</td>`;
+        html += `<td>${roleLabel(u)}${u.staff_id ? ` · ${u.staff_id}` : ''}</td>`;
+        html += `<td><button type="button" class="use-demo" data-email="${u.email}" data-password="${u.password}">Use</button></td>`;
+        html += '</tr>';
+      }
+      html += '</tbody></table>';
+      el.innerHTML = html;
+      el.querySelectorAll('button.use-demo').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('loginEmail').value = btn.dataset.email;
+          document.getElementById('loginPassword').value = btn.dataset.password;
+          document.getElementById('loginEmail').focus();
+        });
+      });
+    }
+
+    let currentUser = null;
+
+    const state = {
+      staff: [],
+      attendance: [],
+      leave: [],
+      holidays: [],
+      lastReport: [],
+      lastAttendanceDetail: [],
+      lastDailySwipeRows: [],
+      lastDailySwipeRowsAll: [],
+      unmatched: 0,
+      cachedReportYm: '',
+      cachedReport: [],
+      lastLedgerYm: '',
+      ledgerSort: { key: 'date', dir: 'asc' },
+      demoLoadMeta: null,
+      lastLoadAt: { staff: '', attendance: '', leave: '', holidays: '' },
+      lastLoadLabel: { staff: '', attendance: '', leave: '', holidays: '' },
+    };
+
+    const IMPORT_KINDS = ['staff', 'attendance', 'leave', 'holidays'];
+
+    const DEMO_SAMPLE_FOLDER = 'output/group7-oct2026-sample/';
+
+    let dailyDemoReloadTimer = null;
+
+    const staffFile = document.getElementById('staffFile');
+    const attendanceFile = document.getElementById('attendanceFile');
+    const leaveFile = document.getElementById('leaveFile');
+    const holidaysFile = document.getElementById('holidaysFile');
+    const banner = document.getElementById('banner');
+    const loginView = document.getElementById('loginView');
+    const appView = document.getElementById('appView');
+    const loginBanner = document.getElementById('loginBanner');
+
+    function showBanner(msg, type) {
+      banner.textContent = msg;
+      banner.className = 'banner show ' + (type || 'warn');
+    }
+    function hideBanner() {
+      banner.className = 'banner';
+    }
+    function showLoginBanner(msg) {
+      loginBanner.textContent = msg;
+      loginBanner.className = 'banner show error';
+    }
+    function hideLoginBanner() {
+      loginBanner.className = 'banner';
+    }
+
+    function applyRoleUI() {
+      const isHr = currentUser && currentUser.role === 'hr';
+      document.getElementById('roleBadge').textContent = isHr ? 'HR workspace' : 'Department Head';
+      document.getElementById('userLabel').textContent = currentUser ? currentUser.name : '';
+      document.getElementById('sectionPolicy').classList.toggle('hidden', !isHr);
+      document.getElementById('sectionSchedule').classList.toggle('hidden', !isHr);
+      document.getElementById('sectionImport').classList.toggle('hidden', !isHr);
+      if (isHr) fillScheduleForm(loadScheduleSettings());
+      hideResultsCriteriaPanel();
+      state.lastReport = [];
+      state.lastAttendanceDetail = [];
+      document.getElementById('attendanceDetailWrap').innerHTML = isHr
+        ? '<p class="empty-preview">Load demo data or import CSVs — the daily register updates automatically.</p>'
+        : '<p class="empty-preview">Loading HR pre-loaded data…</p>';
+      renderAttendanceAnalysis();
+      document.getElementById('downloadAttendanceCsvBtn').disabled = true;
+      const statsBtn = document.getElementById('showStaffStatsBtn');
+      if (statsBtn) statsBtn.disabled = true;
+      const ticker = document.getElementById('deptHeadTicker');
+      if (ticker) ticker.classList.toggle('hidden', !currentUser);
+      refreshFilterTeamOptions(document.getElementById('filterTeamMember')?.value || '');
+      setReportFiltersEnabled(state.staff.length > 0 && state.attendance.length > 0);
+    }
+
+    function formatClimateDate(isoDate) {
+      const parts = isoDate.split('-').map(Number);
+      if (parts.length < 3) return isoDate;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return d.toLocaleDateString('en-HK', {
+        weekday: 'short',
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+      });
+    }
+
+    function wmoWeatherShort(code) {
+      const map = {
+        0: 'Clear sky',
+        1: 'Mainly clear',
+        2: 'Partly cloudy',
+        3: 'Overcast',
+        45: 'Fog',
+        48: 'Rime fog',
+        51: 'Light drizzle',
+        53: 'Drizzle',
+        55: 'Dense drizzle',
+        61: 'Slight rain',
+        63: 'Moderate rain',
+        65: 'Heavy rain',
+        71: 'Slight snow',
+        80: 'Rain showers',
+        81: 'Heavy showers',
+        95: 'Thunderstorm',
+      };
+      return map[code] || 'Mixed conditions';
+    }
+
+    async function loadHongKongClimate(loginDate) {
+      const el = document.getElementById('hkWeatherText');
+      if (!el) return;
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const dateIso = loginDate || todayIso;
+      el.textContent = `Hong Kong · ${formatClimateDate(dateIso)} (login date) · loading climate…`;
+      const url = new URL('https://api.open-meteo.com/v1/forecast');
+      url.searchParams.set('latitude', '22.3193');
+      url.searchParams.set('longitude', '114.1694');
+      url.searchParams.set('timezone', 'Asia/Hong_Kong');
+      url.searchParams.set('start_date', dateIso);
+      url.searchParams.set('end_date', dateIso);
+      url.searchParams.set('daily', 'temperature_2m_max,temperature_2m_min,weather_code,precipitation_sum');
+      if (dateIso === todayIso) {
+        url.searchParams.set('current', 'temperature_2m,relative_humidity_2m,weather_code');
+      }
+      try {
+        const res = await fetch(url.toString());
+        if (!res.ok) throw new Error('weather');
+        const data = await res.json();
+        let line = `Hong Kong · ${formatClimateDate(dateIso)} (login date) · `;
+        if (data.current && dateIso === todayIso) {
+          line += `${wmoWeatherShort(data.current.weather_code)}, now ${Math.round(data.current.temperature_2m)}°C, humidity ${data.current.relative_humidity_2m}%`;
+          if (data.daily && data.daily.temperature_2m_max) {
+            line += ` · day ${Math.round(data.daily.temperature_2m_min[0])}–${Math.round(data.daily.temperature_2m_max[0])}°C`;
+          }
+        } else if (data.daily && data.daily.weather_code) {
+          line += `${wmoWeatherShort(data.daily.weather_code[0])}, ${Math.round(data.daily.temperature_2m_min[0])}–${Math.round(data.daily.temperature_2m_max[0])}°C`;
+          if (data.daily.precipitation_sum[0] > 0) {
+            line += `, rain ${data.daily.precipitation_sum[0]} mm`;
+          }
+        }
+        line += ' · Source: Open-Meteo';
+        el.textContent = line;
+      } catch (e) {
+        el.textContent =
+          `Hong Kong · ${formatClimateDate(dateIso)} (login date) · Climate unavailable — open via internet (https://) and refresh after sign-in.`;
+      }
+    }
+
+    function loadScheduleSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SCHEDULE);
+        if (!raw) return { ...DEFAULT_SCHEDULE };
+        const parsed = JSON.parse(raw);
+        const time = typeof parsed.time === 'string' && /^\d{2}:\d{2}$/.test(parsed.time)
+          ? parsed.time
+          : DEFAULT_SCHEDULE.time;
+        return {
+          enabled: parsed.enabled !== false,
+          frequency: parsed.frequency === 'weekdays' ? 'weekdays' : 'daily',
+          time,
+        };
+      } catch (e) {
+        return { ...DEFAULT_SCHEDULE };
+      }
+    }
+
+    function saveScheduleSettings(settings) {
+      localStorage.setItem(STORAGE_SCHEDULE, JSON.stringify(settings));
+    }
+
+    function readScheduleForm() {
+      const timeEl = document.getElementById('scheduleTime');
+      const time = timeEl && timeEl.value ? timeEl.value : DEFAULT_SCHEDULE.time;
+      return {
+        enabled: document.getElementById('scheduleEnabled').value === 'on',
+        frequency: document.getElementById('scheduleFrequency').value === 'weekdays' ? 'weekdays' : 'daily',
+        time,
+      };
+    }
+
+    function fillScheduleForm(settings) {
+      const enabled = document.getElementById('scheduleEnabled');
+      const frequency = document.getElementById('scheduleFrequency');
+      const time = document.getElementById('scheduleTime');
+      if (!enabled || !frequency || !time) return;
+      enabled.value = settings.enabled ? 'on' : 'off';
+      frequency.value = settings.frequency;
+      time.value = settings.time;
+    }
+
+    function nextScheduledRun(settings) {
+      const parts = String(settings.time || '00:00').split(':');
+      const hour = Number(parts[0]) || 0;
+      const minute = Number(parts[1]) || 0;
+      const now = new Date();
+      const next = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour, minute, 0, 0);
+      if (next <= now) next.setDate(next.getDate() + 1);
+      if (settings.frequency === 'weekdays') {
+        while (next.getDay() === 0 || next.getDay() === 6) next.setDate(next.getDate() + 1);
+      }
+      return next;
+    }
+
+    function formatScheduleWhen(date) {
+      return date.toLocaleString(undefined, {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    }
+
+    function scheduleFrequencyLabel(settings) {
+      return settings.frequency === 'weekdays' ? 'weekdays' : 'every day';
+    }
+
+    function clearDailyDemoReloadTimer() {
+      if (dailyDemoReloadTimer != null) {
+        clearTimeout(dailyDemoReloadTimer);
+        dailyDemoReloadTimer = null;
+      }
+    }
+
+    function updateDailyReloadScheduleHint() {
+      const el = document.getElementById('dailyReloadHint');
+      if (!el) return;
+      if (!currentUser || currentUser.role !== 'hr') {
+        el.textContent = '';
+        return;
+      }
+      const settings = loadScheduleSettings();
+      if (!settings.enabled) {
+        el.textContent = 'Scheduled job is off. Turn it on and save to reload demo data automatically.';
+        return;
+      }
+      el.textContent =
+        `Next run: ${formatScheduleWhen(nextScheduledRun(settings))} (${scheduleFrequencyLabel(settings)} at ${settings.time}). Keep this tab open. Load demo data still runs immediately.`;
+    }
+
+    async function runScheduledDemoReload() {
+      if (!currentUser) return;
+      clearDailyDemoReloadTimer();
+      const settings = loadScheduleSettings();
+      if (!settings.enabled) {
+        updateDailyReloadScheduleHint();
+        return;
+      }
+      const ok = await loadDemoPackage('scheduled');
+      if (ok) {
+        if (currentUser.role === 'hr' && state.staff.length && state.attendance.length) {
+          generateReport();
+        } else if (currentUser.role === 'dept_head') {
+          generateReport();
+          updateResultsCriteriaDisplay();
+        }
+        showBanner(
+          `Scheduled job: workshop demo data reloaded (${new Date().toLocaleString()}).`,
+          'success'
+        );
+      }
+      scheduleDailyDemoReload();
+    }
+
+    function scheduleDailyDemoReload() {
+      clearDailyDemoReloadTimer();
+      if (!currentUser) return;
+      const settings = loadScheduleSettings();
+      updateDailyReloadScheduleHint();
+      if (!settings.enabled) return;
+      const wait = Math.max(1000, nextScheduledRun(settings) - new Date());
+      dailyDemoReloadTimer = setTimeout(() => {
+        void runScheduledDemoReload();
+      }, wait);
+    }
+
+    function saveScheduleFromForm() {
+      const settings = readScheduleForm();
+      saveScheduleSettings(settings);
+      scheduleDailyDemoReload();
+      const when = settings.enabled
+        ? `Next run ${formatScheduleWhen(nextScheduledRun(settings))} (${scheduleFrequencyLabel(settings)} at ${settings.time}).`
+        : 'The scheduled job is off.';
+      showBanner(`Schedule saved. ${when}`, 'success');
+    }
+
+    async function bootstrapDeptHeadWorkspace() {
+      if (!currentUser || currentUser.role !== 'dept_head') return;
+      if (state.attendance.length && state.staff.length && state.lastReport.length) {
+        applyReportView();
+        return;
+      }
+      const ok = await loadDemoPackage();
+      if (!ok) {
+        showBanner('Organisation data could not be loaded. In production HR Admin publishes data first.', 'warn');
+        document.getElementById('attendanceDetailWrap').innerHTML =
+          '<p class="empty-preview">No data yet. Contact HR Admin to load staff, attendance, leave, and holidays.</p>';
+        return;
+      }
+      generateReport();
+      updateResultsCriteriaDisplay();
+    }
+
+    function showApp() {
+      loginView.classList.add('hidden');
+      appView.classList.remove('hidden');
+      applyRoleUI();
+      if (currentUser && currentUser.role === 'dept_head') {
+        void bootstrapDeptHeadWorkspace();
+      }
+      const loginDate =
+        (currentUser && currentUser.loginDate) || new Date().toISOString().slice(0, 10);
+      void loadHongKongClimate(loginDate);
+      scheduleDailyDemoReload();
+    }
+
+    function showLogin() {
+      clearDailyDemoReloadTimer();
+      currentUser = null;
+      try { sessionStorage.removeItem(STORAGE_SESSION); } catch (e) { /* ignore */ }
+      appView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+      document.getElementById('loginPassword').value = '';
+      hideLoginBanner();
+    }
+
+    function tryLogin() {
+      hideLoginBanner();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const user = DEMO_USERS.find(u => u.email === email && u.password === password);
+      if (!user) {
+        showLoginBanner('Email or password is incorrect. Use the demo accounts shown below.');
+        return;
+      }
+      currentUser = {
+        ...user,
+        loginDate: new Date().toISOString().slice(0, 10),
+      };
+      try {
+        sessionStorage.setItem(STORAGE_SESSION, JSON.stringify(currentUser));
+      } catch (e) { /* ignore */ }
+      showApp();
+    }
+
+    function restoreSession() {
+      try {
+        const raw = sessionStorage.getItem(STORAGE_SESSION);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        const user = DEMO_USERS.find(u => u.email === saved.email);
+        if (user) {
+          currentUser = {
+            ...user,
+            loginDate: saved.loginDate || new Date().toISOString().slice(0, 10),
+          };
+          showApp();
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', tryLogin);
+    document.getElementById('loginPassword').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') tryLogin();
+    });
+    document.getElementById('logoutBtn').addEventListener('click', showLogin);
+    document.getElementById('saveScheduleBtn').addEventListener('click', saveScheduleFromForm);
+
+    function filterReportForDept(rows, dept) {
+      return rows.filter(r => r.department === dept);
+    }
+
+    function attendanceForDepartment(attendance, staff, dept, ym) {
+      const ids = new Set(staff.filter(s => s.department === dept).map(s => s.staff_id));
+      const nameMap = new Map(staff.map(s => [s.staff_id, s.name]));
+      return attendance
+        .filter(a => ids.has(a.staff_id) && dateInMonth(a.date, ym))
+        .map(a => ({ ...a, name: nameMap.get(a.staff_id) || a.staff_id, department: dept }))
+        .sort((a, b) => a.date.localeCompare(b.date) || a.staff_id.localeCompare(b.staff_id) || a.time.localeCompare(b.time));
+    }
+
+    function parseDaySwipes(swipes, grace, officeStart, officeAmEnd, officePmStart, officePmEnd, amPmBoundary) {
+      const ins = swipes.filter((s) => s.swipe_type === 'in').sort((a, b) => timeToMin(a.time) - timeToMin(b.time));
+      const outs = swipes.filter((s) => s.swipe_type === 'out').sort((a, b) => timeToMin(a.time) - timeToMin(b.time));
+      const amIn = ins.find((i) => timeToMin(i.time) < amPmBoundary);
+      const pmIn = ins.find((i) => timeToMin(i.time) >= amPmBoundary);
+      const amOut = outs.find((o) => timeToMin(o.time) < amPmBoundary);
+      const pmOut = outs.find((o) => timeToMin(o.time) >= amPmBoundary);
+      const amLate = amIn && timeToMin(amIn.time) > officeStart + grace;
+      const amEarly = amOut && timeToMin(amOut.time) < officeAmEnd - grace;
+      const pmEarly = pmOut && timeToMin(pmOut.time) < officePmEnd - grace;
+      return {
+        am_in: amIn ? amIn.time : '',
+        am_out: amOut ? amOut.time : '',
+        pm_in: pmIn ? pmIn.time : '',
+        pm_out: pmOut ? pmOut.time : '',
+        am_late: !!amLate,
+        pm_late: false,
+        am_early_out: !!amEarly,
+        pm_early_out: !!pmEarly,
+      };
+    }
+
+    function leaveStatusLabel(leaveType) {
+      const t = (leaveType || 'leave').toLowerCase();
+      if (t === 'sick') return 'Sick leave (absent)';
+      if (t === 'annual') return 'Annual leave';
+      return `On leave (${t.replace(/_/g, ' ')})`;
+    }
+
+    function dailyStatusFromParsed(parsed, onLeave, leaveType, hasSwipes) {
+      if (onLeave) return leaveStatusLabel(leaveType);
+      if (!hasSwipes) return 'No clock records';
+      const parts = [];
+      if (parsed.am_late) parts.push('Late');
+      if (parsed.am_early_out) parts.push('Early out (morning)');
+      if (parsed.pm_early_out) parts.push('Early out (evening)');
+      return parts.length ? parts.join(' · ') : 'On time';
+    }
+
+    function buildDailySwipeRows(staffList, ym) {
+      const grace = Number(document.getElementById('grace').value) || 0;
+      const officeStart = timeToMin(document.getElementById('officeStart').value);
+      const officeAmEnd = timeToMin(document.getElementById('lunchStart').value);
+      const officePmStart = timeToMin(document.getElementById('lunchEnd').value);
+      const officePmEnd = timeToMin(document.getElementById('officeEnd').value);
+      const amPmBoundary = timeToMin('13:30');
+      const byStaffDate = {};
+      for (const row of state.attendance) {
+        const key = row.staff_id + '|' + row.date;
+        if (!byStaffDate[key]) byStaffDate[key] = [];
+        byStaffDate[key].push(row);
+      }
+      const daily = [];
+      const [y, mo] = ym.split('-').map(Number);
+      const nDays = daysInMonth(ym);
+      for (const s of staffList) {
+        const leaveByDate = leaveDatesMap(s.staff_id, ym);
+        for (let day = 1; day <= nDays; day++) {
+          const d = new Date(y, mo - 1, day);
+          const ds = `${y}-${pad(mo)}-${pad(day)}`;
+          if (!isWeekday(d)) continue;
+          if (state.holidays.some((h) => h.date === ds)) continue;
+          const leaveType = leaveByDate.get(ds);
+          const onLeave = leaveType !== undefined;
+          const swipes = byStaffDate[s.staff_id + '|' + ds] || [];
+          const parsed = parseDaySwipes(
+            swipes, grace, officeStart, officeAmEnd, officePmStart, officePmEnd, amPmBoundary
+          );
+          const status = dailyStatusFromParsed(parsed, onLeave, leaveType, swipes.length > 0);
+
+          daily.push({
+            date: ds,
+            staff_id: s.staff_id,
+            name: s.name,
+            department: s.department,
+            am_in: onLeave ? '—' : (parsed.am_in || '—'),
+            am_out: onLeave ? '—' : (parsed.am_out || '—'),
+            pm_in: onLeave ? '—' : (parsed.pm_in || '—'),
+            pm_out: onLeave ? '—' : (parsed.pm_out || '—'),
+            status,
+            on_leave: onLeave,
+            leave_type: leaveType || '',
+            absent: onLeave && leaveType === 'sick',
+            am_late: onLeave ? false : parsed.am_late,
+            pm_late: onLeave ? false : parsed.pm_late,
+            am_early_out: onLeave ? false : parsed.am_early_out,
+            pm_early_out: onLeave ? false : parsed.pm_early_out,
+          });
+        }
+      }
+      return daily.sort((a, b) => a.date.localeCompare(b.date) || a.staff_id.localeCompare(b.staff_id));
+    }
+
+    function getStatsSourceRows() {
+      const staffId = document.getElementById('filterTeamMember')?.value || '';
+      let rows = state.lastDailySwipeRowsAll.length
+        ? state.lastDailySwipeRowsAll
+        : state.lastDailySwipeRows;
+      if (!rows.length) {
+        const period = selectedReportPeriod();
+        let staffFor = staffListForReportScope();
+        const dept = selectedDepartmentValue();
+        if (dept) staffFor = staffFor.filter((s) => s.department === dept);
+        if (staffId) staffFor = staffFor.filter((s) => s.staff_id === staffId);
+        rows = buildDailySwipeRowsForYms(staffFor, period.yms);
+      } else if (staffId) {
+        rows = rows.filter((r) => r.staff_id === staffId);
+      }
+      return rows;
+    }
+
+    function computeAttendanceStats(rows) {
+      let total = rows.length;
+      let late = 0;
+      let earlyOut = 0;
+      let sick = 0;
+      let otherLeave = 0;
+      let onTime = 0;
+      let noClock = 0;
+      for (const r of rows) {
+        if (r.on_leave) {
+          if ((r.leave_type || '').toLowerCase() === 'sick') sick += 1;
+          else otherLeave += 1;
+          continue;
+        }
+        if (r.status === 'No clock records') {
+          noClock += 1;
+          continue;
+        }
+        if (r.am_late) late += 1;
+        if (r.am_early_out || r.pm_early_out) earlyOut += 1;
+        if (!r.am_late && !r.am_early_out && !r.pm_early_out) onTime += 1;
+      }
+      const pct = (n) => (total ? Math.round((n / total) * 1000) / 10 : 0);
+      return {
+        total,
+        late,
+        earlyOut,
+        sick,
+        otherLeave,
+        onTime,
+        noClock,
+        pctLate: pct(late),
+        pctEarly: pct(earlyOut),
+        pctSick: pct(sick),
+        pctOtherLeave: pct(otherLeave),
+        pctOnTime: pct(onTime),
+        pctNoClock: pct(noClock),
+      };
+    }
+
+    const ATTENDANCE_STATS_STORAGE_KEY = 'group7_attendance_stats_chart_v1';
+
+    function encodeStatsPayloadForUrl(payload) {
+      const json = JSON.stringify(payload);
+      return btoa(
+        encodeURIComponent(json).replace(/%([0-9A-F]{2})/g, (_, hex) =>
+          String.fromCharCode(parseInt(hex, 16))
+        )
+      );
+    }
+
+    function openAttendanceStatsChartWindow() {
+      const rows = getStatsSourceRows();
+      if (!rows.length) {
+        showBanner('No weekday rows for this period. Load data and check Dashboard criteria.', 'warn');
+        return;
+      }
+      const stats = computeAttendanceStats(rows);
+      const period = criteriaPeriodLabel();
+      const member = criteriaMemberLabel();
+      const department = criteriaDepartmentLabel();
+      const title = document.getElementById('filterTeamMember')?.value
+        ? member
+        : (department === 'All departments' ? 'All team members (combined)' : department);
+      const payload = {
+        title,
+        period,
+        department,
+        stats,
+        generatedAt: new Date().toISOString(),
+      };
+      const serialized = JSON.stringify(payload);
+      try {
+        localStorage.setItem(ATTENDANCE_STATS_STORAGE_KEY, serialized);
+      } catch (e) {
+        /* URL hash still carries the payload */
+      }
+      let hash = '';
+      try {
+        hash = encodeStatsPayloadForUrl(payload);
+      } catch (e) {
+        showBanner('Could not prepare chart data.', 'error');
+        return;
+      }
+      const url = `${resolveDemoPageUrl('group7-attendance-statistics-chart.html')}#${hash}`;
+      const target = demoPageLinkTarget();
+      const features = target === '_blank' ? 'noopener,noreferrer,width=920,height=720' : '';
+      const win = features ? window.open(url, target, features) : window.open(url, target);
+      if (!win && target === '_blank') {
+        showBanner('Allow pop-ups for localhost, or use http://localhost (see install PDF).', 'warn');
+      }
+    }
+
+    function setStaffStatsActionsEnabled(enabled) {
+      const dlBtn = document.getElementById('downloadAttendanceCsvBtn');
+      const statsBtn = document.getElementById('showStaffStatsBtn');
+      if (dlBtn) dlBtn.disabled = !enabled;
+      if (statsBtn) statsBtn.disabled = !enabled;
+    }
+
+    const LEDGER_SORT_KEYS = [
+      'date', 'staff_id', 'name', 'department',
+      'am_in', 'am_out', 'pm_in', 'pm_out', 'status',
+    ];
+
+    function ledgerCellSortValue(row, key) {
+      if (['am_in', 'am_out', 'pm_in', 'pm_out'].includes(key)) {
+        const v = row[key];
+        if (!v || v === '—') return null;
+        const mins = timeToMin(v);
+        return Number.isFinite(mins) ? mins : null;
+      }
+      const text = row[key];
+      if (text === undefined || text === null || text === '') return null;
+      return String(text);
+    }
+
+    function sortLedgerRows(rows, sort) {
+      const key = sort?.key || 'date';
+      const dir = sort?.dir === 'desc' ? -1 : 1;
+      return [...rows].sort((a, b) => {
+        const av = ledgerCellSortValue(a, key);
+        const bv = ledgerCellSortValue(b, key);
+        const aEmpty = av === null;
+        const bEmpty = bv === null;
+        if (aEmpty && bEmpty) return 0;
+        if (aEmpty) return 1 * dir;
+        if (bEmpty) return -1 * dir;
+        if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * dir;
+        return String(av).localeCompare(String(bv), undefined, { numeric: true, sensitivity: 'base' }) * dir;
+      });
+    }
+
+    function ledgerSortIndicator(key) {
+      const active = state.ledgerSort.key === key;
+      if (!active) return '<span class="sort-ind" aria-hidden="true">↕</span>';
+      return state.ledgerSort.dir === 'asc'
+        ? '<span class="sort-ind" aria-hidden="true">▲</span>'
+        : '<span class="sort-ind" aria-hidden="true">▼</span>';
+    }
+
+    function ledgerSortTh(key, label) {
+      const active = state.ledgerSort.key === key;
+      const ariaSort = active ? (state.ledgerSort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+      return (
+        `<th class="sortable${active ? ' sort-active' : ''}" scope="col" data-sort-key="${key}" ` +
+        `tabindex="0" role="columnheader" aria-sort="${ariaSort}">${label}${ledgerSortIndicator(key)}</th>`
+      );
+    }
+
+    function htmlForLedgerRows(rows) {
+      let body = '';
+      for (const r of rows) {
+        let trClass = '';
+        if (r.on_leave) trClass = 'row-flag-absent';
+        else if (r.status === 'No clock records') trClass = 'row-flag-noclock';
+        else if (r.am_late || r.pm_late) trClass = 'row-flag-late';
+        else if (r.am_early_out || r.pm_early_out) trClass = 'row-flag-early';
+        const amInCls = r.am_late ? ' class="highlight-late"' : '';
+        const pmInCls = r.pm_late ? ' class="highlight-late"' : '';
+        const amOutCls = r.am_early_out ? ' class="highlight-early"' : '';
+        const pmOutCls = r.pm_early_out ? ' class="highlight-early"' : '';
+        let statusCls = '';
+        if (r.on_leave) statusCls = ' class="highlight-absent"';
+        else if (r.status === 'No clock records') statusCls = ' class="highlight-noclock"';
+        else if (r.am_late) statusCls = ' class="highlight-late"';
+        else if (r.am_early_out || r.pm_early_out) statusCls = ' class="highlight-early"';
+        body += `<tr class="${trClass}">`;
+        body += `<td>${r.date}</td><td>${r.staff_id}</td><td>${r.name}</td><td>${r.department}</td>`;
+        body += `<td${amInCls}>${r.am_in}</td><td${amOutCls}>${r.am_out}</td>`;
+        body += `<td${pmInCls}>${r.pm_in}</td><td${pmOutCls}>${r.pm_out}</td>`;
+        body += `<td${statusCls}>${r.status}</td></tr>`;
+      }
+      return body;
+    }
+
+    function renderSwipeDayReport(dailyRows, ym) {
+      const wrap = document.getElementById('attendanceDetailWrap');
+      const dlBtn = document.getElementById('downloadAttendanceCsvBtn');
+      if (!currentUser) {
+        wrap.innerHTML = '<p class="empty-preview">Sign in to view clock records.</p>';
+        setResultsRecordCount(null);
+        return;
+      }
+      state.lastDailySwipeRows = dailyRows;
+      state.lastAttendanceDetail = dailyRows;
+      state.lastLedgerYm = ym || state.lastLedgerYm;
+      if (!dailyRows.length) {
+        const reportType = document.getElementById('filterReportType')?.value || 'all';
+        const memberLabel = criteriaMemberLabel();
+        let msg = 'No clock in/out rows for ' + (ym || 'selected period') + '. HR Admin: load demo data or import CSVs; department heads rely on HR pre-loaded data.';
+        if (reportType === 'no_clock') {
+          const elsewhere = summarizeNoClockRows(state.lastDailySwipeRowsAll);
+          if (elsewhere.rowCount) {
+            msg = 'No “No clock records” rows for ' + memberLabel + '. Choose All team members — '
+              + elsewhere.staffCount + ' staff have missing swipes in this period.';
+          } else {
+            msg = 'No “No clock records” rows for ' + (ym || 'this period')
+              + (memberLabel && memberLabel !== 'All team members' ? ' · ' + memberLabel : '')
+              + '. Weekdays with a public holiday or approved leave are excluded. Click Load demo data if this file was updated.';
+          }
+        }
+        wrap.innerHTML = '<p class="empty-preview">' + msg + '</p>';
+        setResultsRecordCount(0);
+        setStaffStatsActionsEnabled(!!state.lastDailySwipeRowsAll.length);
+        return;
+      }
+      const sortedRows = sortLedgerRows(dailyRows, state.ledgerSort);
+      let html = '<div class="ledger-table-scroller"><table class="ledger-table"><thead><tr>';
+      html += ledgerSortTh('date', 'Date');
+      html += ledgerSortTh('staff_id', 'Staff ID');
+      html += ledgerSortTh('name', 'Name');
+      html += ledgerSortTh('department', 'Department');
+      html += ledgerSortTh('am_in', 'Clock in (AM)');
+      html += ledgerSortTh('am_out', 'Clock out (AM)');
+      html += ledgerSortTh('pm_in', 'Clock in (PM)');
+      html += ledgerSortTh('pm_out', 'Clock out (PM)');
+      html += ledgerSortTh('status', 'Status');
+      html += '</tr></thead><tbody>';
+      html += htmlForLedgerRows(sortedRows);
+      html += '</tbody></table></div>';
+      wrap.innerHTML = html;
+      setResultsRecordCount(dailyRows.length);
+      setStaffStatsActionsEnabled(true);
+    }
+
+    function onLedgerSortHeaderActivate(key) {
+      if (!LEDGER_SORT_KEYS.includes(key)) return;
+      if (state.ledgerSort.key === key) {
+        state.ledgerSort.dir = state.ledgerSort.dir === 'asc' ? 'desc' : 'asc';
+      } else {
+        state.ledgerSort.key = key;
+        state.ledgerSort.dir = 'asc';
+      }
+      const rows = state.lastDailySwipeRows.length ? state.lastDailySwipeRows : [];
+      renderSwipeDayReport(rows, state.lastLedgerYm);
+    }
+
+    function staffListForReportScope() {
+      if (!currentUser) return state.staff;
+      if (currentUser.role === 'dept_head') {
+        return state.staff.filter((s) => s.department === currentUser.department);
+      }
+      return state.staff;
+    }
+
+    const WHOLE_YEAR_PERIOD = '__whole_year__';
+
+    function monthsInAttendance() {
+      const months = new Set();
+      for (const a of state.attendance) {
+        if (a.date && a.date.length >= 7) months.add(a.date.slice(0, 7));
+      }
+      const fallback = document.getElementById('reportMonth')?.value;
+      if (!months.size && fallback) months.add(fallback);
+      return [...months].sort();
+    }
+
+    function wholeYearPeriodLabel(months) {
+      if (!months.length) return 'Whole year';
+      if (months.length === 1) return `Whole year (${months[0]})`;
+      return `Whole year (${months[0]} – ${months[months.length - 1]})`;
+    }
+
+    function resolveReportPeriod(periodValue) {
+      const months = monthsInAttendance();
+      if (periodValue === WHOLE_YEAR_PERIOD) {
+        return {
+          yms: months,
+          label: wholeYearPeriodLabel(months),
+          isWholeYear: true,
+          value: WHOLE_YEAR_PERIOD,
+        };
+      }
+      const ym =
+        periodValue
+        || document.getElementById('filterReportPeriod')?.value
+        || document.getElementById('reportMonth')?.value;
+      if (ym === WHOLE_YEAR_PERIOD) {
+        return {
+          yms: months,
+          label: wholeYearPeriodLabel(months),
+          isWholeYear: true,
+          value: WHOLE_YEAR_PERIOD,
+        };
+      }
+      return {
+        yms: ym ? [ym] : [],
+        label: ym || '—',
+        isWholeYear: false,
+        value: ym,
+      };
+    }
+
+    function selectedReportPeriod() {
+      const el = document.getElementById('filterReportPeriod');
+      const raw = el?.value || document.getElementById('reportMonth')?.value;
+      return resolveReportPeriod(raw);
+    }
+
+    function buildDailySwipeRowsForYms(staffList, yms) {
+      const merged = [];
+      for (const ym of yms) merged.push(...buildDailySwipeRows(staffList, ym));
+      return merged.sort(
+        (a, b) => a.date.localeCompare(b.date) || a.staff_id.localeCompare(b.staff_id)
+      );
+    }
+
+    function buildAggregatedReportForYms(yms) {
+      const byStaff = new Map();
+      for (const ym of yms) {
+        for (const row of buildMonthlyReport(ym)) {
+          const prev = byStaff.get(row.staff_id);
+          if (!prev) {
+            byStaff.set(row.staff_id, { ...row });
+            continue;
+          }
+          byStaff.set(row.staff_id, {
+            ...prev,
+            late_events: prev.late_events + row.late_events,
+            late_minutes: prev.late_minutes + row.late_minutes,
+            early_events: prev.early_events + row.early_events,
+            early_minutes: prev.early_minutes + row.early_minutes,
+            sick_days: prev.sick_days + row.sick_days,
+            notes: prev.sick_days || row.sick_days ? 'Sick leave applied' : '',
+          });
+        }
+      }
+      return [...byStaff.values()].sort(
+        (a, b) => a.department.localeCompare(b.department) || a.name.localeCompare(b.name)
+      );
+    }
+
+    function periodCsvSlug(period) {
+      if (period.isWholeYear && period.yms.length) {
+        if (period.yms.length === 1) return period.yms[0];
+        return `${period.yms[0]}_to_${period.yms[period.yms.length - 1]}`;
+      }
+      return period.yms[0] || 'report';
+    }
+
+    function refreshFilterPeriodOptions(selectedYm) {
+      const sel = document.getElementById('filterReportPeriod');
+      if (!sel) return;
+      const months = monthsInAttendance();
+      const prev = selectedYm || sel.value || document.getElementById('reportMonth').value;
+      if (!months.length) {
+        sel.innerHTML = '<option value="">No attendance loaded</option>';
+        sel.disabled = true;
+        return;
+      }
+      let html = `<option value="${WHOLE_YEAR_PERIOD}">${wholeYearPeriodLabel(months)}</option>`;
+      html += months.map((m) => `<option value="${m}">${m}</option>`).join('');
+      sel.innerHTML = html;
+      if (prev === WHOLE_YEAR_PERIOD) {
+        sel.value = WHOLE_YEAR_PERIOD;
+      } else if (prev && months.includes(prev)) {
+        sel.value = prev;
+      } else {
+        sel.value = months[months.length - 1];
+      }
+      sel.disabled = false;
+    }
+
+    function selectedDepartmentValue() {
+      return document.getElementById('filterDepartment')?.value || '';
+    }
+
+    function criteriaDepartmentLabel() {
+      const el = document.getElementById('filterDepartment');
+      if (!el || !el.value) return 'All departments';
+      const opt = el.selectedOptions[0];
+      return opt ? opt.textContent : el.value;
+    }
+
+    function refreshFilterDepartmentOptions(selected) {
+      const sel = document.getElementById('filterDepartment');
+      if (!sel) return;
+      const depts = [...new Set(
+        staffListForReportScope().map((s) => s.department).filter(Boolean)
+      )].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+      const locked = !!(currentUser && currentUser.role === 'dept_head');
+      const prev = selected !== undefined ? selected : sel.value;
+      let html = locked ? '' : '<option value="">All departments</option>';
+      for (const d of depts) {
+        html += `<option value="${escapeAttr(d)}">${escapeAttr(d)}</option>`;
+      }
+      sel.innerHTML = html || '<option value="">No departments</option>';
+      if (!depts.length) {
+        sel.disabled = true;
+        return;
+      }
+      if (locked) {
+        sel.value = depts.includes(currentUser.department) ? currentUser.department : depts[0];
+        sel.disabled = true;
+        return;
+      }
+      sel.value = prev && depts.includes(prev) ? prev : '';
+      sel.disabled = !state.staff.length;
+    }
+
+    function refreshFilterTeamOptions(selectedStaffId) {
+      const sel = document.getElementById('filterTeamMember');
+      if (!sel) return;
+      const dept = selectedDepartmentValue();
+      const list = staffListForReportScope().filter((s) => !dept || s.department === dept).slice().sort(
+        (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
+          || a.staff_id.localeCompare(b.staff_id, undefined, { numeric: true })
+      );
+      let html = '<option value="">All team members</option>';
+      for (const s of list) {
+        html += `<option value="${s.staff_id}">${s.name} (${s.staff_id}) · ${s.department}</option>`;
+      }
+      sel.innerHTML = html;
+      if (selectedStaffId && list.some((s) => s.staff_id === selectedStaffId)) {
+        sel.value = selectedStaffId;
+      } else {
+        sel.value = '';
+      }
+      sel.disabled = !state.staff.length;
+    }
+
+    function setReportFiltersEnabled(enabled) {
+      const period = document.getElementById('filterReportPeriod');
+      const department = document.getElementById('filterDepartment');
+      const member = document.getElementById('filterTeamMember');
+      const reportType = document.getElementById('filterReportType');
+      if (!enabled) {
+        if (period) period.disabled = true;
+        if (department) department.disabled = true;
+        if (member) member.disabled = true;
+        if (reportType) reportType.disabled = true;
+        return;
+      }
+      refreshFilterPeriodOptions();
+      refreshFilterDepartmentOptions();
+      refreshFilterTeamOptions();
+      if (reportType) reportType.disabled = false;
+    }
+
+    function summarizeNoClockRows(dailyRowsAll) {
+      const hits = (dailyRowsAll || []).filter((r) => r.status === 'No clock records');
+      const byStaff = new Map();
+      for (const r of hits) {
+        if (!byStaff.has(r.staff_id)) {
+          byStaff.set(r.staff_id, { name: r.name, department: r.department, dates: [] });
+        }
+        byStaff.get(r.staff_id).dates.push(r.date);
+      }
+      for (const info of byStaff.values()) info.dates.sort();
+      return { rowCount: hits.length, staffCount: byStaff.size, byStaff };
+    }
+
+    function filterDailyRowsByReportType(rows, type) {
+      if (!type || type === 'all') return rows;
+      switch (type) {
+        case 'late':
+          return rows.filter((r) => r.am_late);
+        case 'early_out':
+          return rows.filter((r) => r.am_early_out || r.pm_early_out);
+        case 'sick':
+          return rows.filter((r) => r.on_leave && r.leave_type === 'sick');
+        case 'exceptions':
+          return rows.filter(
+            (r) =>
+              (r.on_leave && r.leave_type === 'sick')
+              || r.am_late
+              || r.am_early_out
+              || r.pm_early_out
+          );
+        case 'no_clock':
+          return rows.filter((r) => r.status === 'No clock records');
+        default:
+          return rows;
+      }
+    }
+
+    function reportTypeFilterLabel() {
+      const el = document.getElementById('filterReportType');
+      return el && el.selectedOptions[0] ? el.selectedOptions[0].textContent : 'All records';
+    }
+
+    function criteriaPeriodLabel() {
+      const sel = document.getElementById('filterReportPeriod');
+      if (sel && sel.selectedOptions[0] && sel.value) {
+        if (sel.value === WHOLE_YEAR_PERIOD) return sel.selectedOptions[0].textContent;
+        return sel.value;
+      }
+      return selectedReportPeriod().label;
+    }
+
+    function criteriaMemberLabel() {
+      const memberEl = document.getElementById('filterTeamMember');
+      if (!memberEl) return '—';
+      const staffId = memberEl.value;
+      if (!staffId) return 'All team members';
+      const opt = memberEl.selectedOptions[0];
+      return opt ? opt.textContent : staffId;
+    }
+
+    function hideResultsCriteriaPanel() {
+      const panel = document.getElementById('resultsCriteriaPanel');
+      if (panel) panel.classList.add('hidden');
+    }
+
+    function updateResultsCriteriaDisplay() {
+      const panel = document.getElementById('resultsCriteriaPanel');
+      if (!panel) return;
+      if (!state.attendance.length || !state.staff.length) {
+        panel.classList.add('hidden');
+        return;
+      }
+      panel.classList.remove('hidden');
+      const periodEl = document.getElementById('resultsCriteriaPeriod');
+      const deptEl = document.getElementById('resultsCriteriaDepartment');
+      const memberElOut = document.getElementById('resultsCriteriaMember');
+      const typeEl = document.getElementById('resultsCriteriaType');
+      if (periodEl) periodEl.textContent = criteriaPeriodLabel();
+      if (deptEl) deptEl.textContent = criteriaDepartmentLabel();
+      if (memberElOut) memberElOut.textContent = criteriaMemberLabel();
+      if (typeEl) typeEl.textContent = reportTypeFilterLabel();
+      setResultsRecordCount(state.lastDailySwipeRows.length);
+    }
+
+    function setResultsRecordCount(count) {
+      const el = document.getElementById('resultsRecordCount');
+      if (!el) return;
+      if (count == null || Number.isNaN(Number(count))) {
+        el.textContent = '—';
+        return;
+      }
+      el.textContent = Number(count).toLocaleString('en-HK');
+    }
+
+    function showSwipeReportForUser(ym) {
+      const dailyRows = buildDailySwipeRows(staffListForReportScope(), ym);
+      state.lastDailySwipeRows = dailyRows;
+      renderSwipeDayReport(dailyRows, ym);
+      return dailyRows;
+    }
+
+    function parseCsv(text) {
+      const lines = text.trim().split(/\r?\n/).filter(Boolean);
+      if (!lines.length) return { headers: [], rows: [] };
+      const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+      const rows = lines.slice(1).map(line => {
+        const parts = line.split(',').map(p => p.trim());
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = parts[i] ?? ''; });
+        return obj;
+      });
+      return { headers, rows };
+    }
+
+    function requiredCols(headers, required) {
+      return required.every(c => headers.includes(c));
+    }
+
+    async function readFileAsText(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsText(file);
+      });
+    }
+
+    function timeToMin(t) {
+      if (!t) return 0;
+      const [h, m] = t.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function daysInMonth(ym) {
+      const [y, m] = ym.split('-').map(Number);
+      return new Date(y, m, 0).getDate();
+    }
+
+    function isWeekday(d) {
+      const day = d.getDay();
+      return day !== 0 && day !== 6;
+    }
+
+    function dateInMonth(dateStr, ym) {
+      return dateStr && dateStr.startsWith(ym);
+    }
+
+    function sessionForSwipe(row) {
+      if (row.swipe_type !== 'in') return '';
+      return timeToMin(row.time) < timeToMin('13:30') ? 'AM' : 'PM';
+    }
+
+    function buildAttendanceExportRows(rows) {
+      return rows.map((r) => ({
+        date: r.date,
+        staff_id: r.staff_id,
+        name: r.name || '',
+        department: r.department || '',
+        session: sessionForSwipe(r),
+        swipe_type: r.swipe_type,
+        time: r.time,
+      }));
+    }
+
+    function attendanceRowsForMonth(filterDept) {
+      const ym = document.getElementById('reportMonth').value;
+      const meta = new Map(state.staff.map((s) => [s.staff_id, { name: s.name, department: s.department }]));
+      let rows = state.attendance.filter((a) => dateInMonth(a.date, ym));
+      if (filterDept) {
+        const ids = new Set(state.staff.filter((s) => s.department === filterDept).map((s) => s.staff_id));
+        rows = rows.filter((a) => ids.has(a.staff_id));
+      }
+      return rows.map((a) => ({
+        ...a,
+        name: meta.get(a.staff_id)?.name || '',
+        department: meta.get(a.staff_id)?.department || '',
+      }));
+    }
+
+    function csvCell(v) {
+      return `"${String(v ?? '').replace(/"/g, '""')}"`;
+    }
+
+    function downloadAttendanceCsv(rows, filenameBase) {
+      const exportRows = (rows.length && rows[0].am_in !== undefined)
+        ? rows
+        : (state.lastDailySwipeRows.length ? state.lastDailySwipeRows : []);
+      const exportedAt = new Date().toLocaleString('en-HK', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      });
+      const exportedBy = currentUser?.name || currentUser?.email || '—';
+      const preamble = [
+        ['Report title', 'WorkForce Attendance Hub — Daily attendance register'],
+        ['Report period', criteriaPeriodLabel()],
+        ['Department', criteriaDepartmentLabel()],
+        ['Team member', criteriaMemberLabel()],
+        ['Record filter', reportTypeFilterLabel()],
+        ['Exported by', exportedBy],
+        ['Exported at', exportedAt],
+        ['Row count', String(exportRows.length)],
+      ];
+      const columnHeaders = [
+        'Date',
+        'Staff ID',
+        'Name',
+        'Department',
+        'Clock in (AM)',
+        'Clock out (AM)',
+        'Clock in (PM)',
+        'Clock out (PM)',
+        'Status',
+      ];
+      const lines = [];
+      for (const pair of preamble) {
+        lines.push(pair.map(csvCell).join(','));
+      }
+      lines.push('');
+      lines.push(columnHeaders.map(csvCell).join(','));
+      for (const r of exportRows) {
+        lines.push([
+          r.date, r.staff_id, r.name, r.department,
+          r.am_in, r.am_out, r.pm_in, r.pm_out,
+          r.status,
+        ].map(csvCell).join(','));
+      }
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${filenameBase}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showBanner('Attendance CSV file downloaded.', 'success');
+    }
+
+    function renderHolidays() {
+      /* Holidays are applied in calculations; not shown on the Policy page. */
+    }
+
+    function formatImportLoadTime(iso) {
+      if (!iso) return '';
+      return new Date(iso).toLocaleString('en-HK', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      });
+    }
+
+    function stampFileLoad(kind, sourceLabel) {
+      if (!IMPORT_KINDS.includes(kind)) return;
+      state.lastLoadAt[kind] = new Date().toISOString();
+      state.lastLoadLabel[kind] = sourceLabel;
+    }
+
+    function stampDemoPackageLoads(loadMode, sourcesByKind) {
+      const iso = new Date().toISOString();
+      const prefix = loadMode === 'scheduled' ? 'Scheduled' : 'On demand';
+      for (const kind of IMPORT_KINDS) {
+        const file = sourcesByKind[kind];
+        if (!file) continue;
+        state.lastLoadAt[kind] = iso;
+        state.lastLoadLabel[kind] = `${prefix}: ${file}`;
+      }
+    }
+
+    function importStatusWithLoad(kind, countText, emptyText) {
+      const at = state.lastLoadAt[kind];
+      const when = at ? formatImportLoadTime(at) : '';
+      const label = state.lastLoadLabel[kind] ? ` · ${state.lastLoadLabel[kind]}` : '';
+      if (!countText) return emptyText;
+      if (!when) return countText;
+      return `${countText} · loaded ${when}${label}`;
+    }
+
+    function setDemoLoadMeta(meta) {
+      state.demoLoadMeta = meta;
+      renderDemoLoadInfo();
+    }
+
+    function clearDemoLoadMeta() {
+      state.demoLoadMeta = null;
+      renderDemoLoadInfo();
+    }
+
+    function renderDemoLoadInfo() {
+      const el = document.getElementById('demoLoadInfo');
+      if (!el) return;
+      const m = state.demoLoadMeta;
+      if (!m || !m.files || !m.files.length) {
+        el.classList.add('hidden');
+        el.innerHTML = '';
+        return;
+      }
+      el.classList.remove('hidden');
+      const loc = m.location || DEMO_SAMPLE_FOLDER;
+      const files = m.files.map((f) => `<code>${f}</code>`).join(', ');
+      const modeLabel = m.loadMode === 'scheduled' ? 'Scheduled job' : 'On demand';
+      const src =
+        m.loadSource === 'disk-csv'
+          ? 'Read from CSV files on disk'
+          : m.loadSource === 'bundle-json'
+            ? 'Read from database_bundle.json'
+            : m.loadSource === 'embedded'
+              ? 'Read from embedded bundle in this HTML'
+              : '';
+      const srcBit = src ? ` · ${src}` : '';
+      el.innerHTML =
+        `<strong>Demo data — ${modeLabel}</strong> · Location: <code>${loc}</code> · File(s): ${files}${srcBit}`;
+    }
+
+    function updateImportStatus() {
+      const staffCount = state.staff.length
+        ? `✓ ${state.staff.length} staff`
+        : '';
+      document.getElementById('staffStatus').textContent = importStatusWithLoad(
+        'staff', staffCount, 'No file'
+      );
+      document.getElementById('staffStatus').className = 'status ' + (state.staff.length ? 'ok' : '');
+      const att = state.attendance.length;
+      const attCount = att ? `✓ ${att} swipes` : '';
+      document.getElementById('attendanceStatus').textContent = importStatusWithLoad(
+        'attendance', attCount, 'No file'
+      );
+      document.getElementById('attendanceStatus').className = 'status ' + (att ? 'ok' : '');
+      const lv = state.leave.length;
+      const leaveCount = lv ? `✓ ${lv} leave rows` : '';
+      document.getElementById('leaveStatus').textContent = importStatusWithLoad(
+        'leave', leaveCount, 'Optional (none)'
+      );
+      document.getElementById('leaveStatus').className = 'status ' + (lv ? 'ok' : '');
+      const nh = state.holidays.length;
+      const holCount = nh ? `✓ ${nh} holidays` : '';
+      document.getElementById('holidaysStatus').textContent = importStatusWithLoad(
+        'holidays', holCount, 'No file'
+      );
+      document.getElementById('holidaysStatus').className = 'status ' + (nh ? 'ok' : '');
+    }
+
+    function holidaysFromCsvRows(rows) {
+      return rows
+        .filter((row) => row.date)
+        .map((row) => ({
+          date: row.date.trim(),
+          label: (row.holiday_name || row.label || row.name || 'Public holiday').trim(),
+        }));
+    }
+
+    function holidaysFromBundleList(list) {
+      if (!list || !list.length) return [];
+      return list
+        .filter((h) => h && h.date)
+        .map((h) => ({
+          date: String(h.date).trim(),
+          label: (h.label || h.holiday_name || h.name || 'Public holiday').trim(),
+        }));
+    }
+
+    async function handleCsvFile(file, kind) {
+      if (!file) return;
+      clearDemoLoadMeta();
+      const text = await readFileAsText(file);
+      const { headers, rows } = parseCsv(text);
+      if (kind === 'holidays') {
+        if (!rows.length) {
+          showBanner('Public holidays CSV is empty. Add rows with date and holiday_name.', 'error');
+          return;
+        }
+        if (!requiredCols(headers, ['date'])) {
+          showBanner('Public holidays CSV must include column: date (plus holiday_name or label).', 'error');
+          return;
+        }
+        if (!headers.some((h) => h === 'holiday_name' || h === 'label' || h === 'name')) {
+          showBanner('Public holidays CSV should include holiday_name (or label) for each date.', 'error');
+          return;
+        }
+        state.holidays = holidaysFromCsvRows(rows);
+        renderHolidays();
+        hideBanner();
+        showBanner(`Loaded ${state.holidays.length} public holiday(s) from CSV.`, 'success');
+      } else if (kind === 'staff') {
+        if (!requiredCols(headers, ['staff_id', 'name', 'department'])) {
+          showBanner('Staff CSV must include columns: staff_id, name, department.', 'error');
+          return;
+        }
+        state.staff = rows;
+      } else if (kind === 'attendance') {
+        if (!rows.length) {
+          showBanner('We could not find any attendance rows. Upload a file with at least one swipe.', 'error');
+          state.attendance = [];
+          updateImportStatus();
+          return;
+        }
+        if (!requiredCols(headers, ['staff_id', 'date', 'swipe_type', 'time'])) {
+          showBanner('Attendance CSV must include: staff_id, date, swipe_type, time.', 'error');
+          return;
+        }
+        state.attendance = rows;
+        hideBanner();
+      } else if (kind === 'leave') {
+        if (rows.length && !requiredCols(headers, ['staff_id', 'start_date', 'end_date', 'leave_type'])) {
+          showBanner('Leave CSV must include: staff_id, start_date, end_date, leave_type.', 'error');
+          return;
+        }
+        state.leave = rows;
+      }
+      stampFileLoad(kind, `Upload: ${file.name}`);
+      updateImportStatus();
+      setReportFiltersEnabled(state.staff.length > 0 && state.attendance.length > 0);
+      if (currentUser && state.staff.length > 0 && state.attendance.length > 0) {
+        generateReport();
+      }
+    }
+
+    staffFile.addEventListener('change', () => handleCsvFile(staffFile.files[0], 'staff'));
+    attendanceFile.addEventListener('change', () => handleCsvFile(attendanceFile.files[0], 'attendance'));
+    leaveFile.addEventListener('change', () => handleCsvFile(leaveFile.files[0], 'leave'));
+    holidaysFile.addEventListener('change', () => handleCsvFile(holidaysFile.files[0], 'holidays'));
+
+    const OCTOBER_SAMPLE_BASE = 'group7-oct2026-sample/';
+
+    function getEmbeddedBundle() {
+      const el = document.getElementById('group7-embedded-bundle');
+      if (!el || !el.textContent.trim()) return null;
+      try {
+        return JSON.parse(el.textContent);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applyBundleToState(bundle) {
+      if (!bundle) return false;
+      state.staff = bundle.staff || [];
+      state.attendance = bundle.attendance || [];
+      state.leave = bundle.leave || [];
+      state.holidays = holidaysFromBundleList(bundle.public_holidays);
+      if (bundle.report_month) {
+        document.getElementById('reportMonth').value = bundle.report_month;
+      }
+      renderHolidays();
+      updateImportStatus();
+      return true;
+    }
+
+    function recordDemoLoadMeta(files, loadMode, loadSource) {
+      setDemoLoadMeta({
+        location: DEMO_SAMPLE_FOLDER,
+        files,
+        loadMode: loadMode === 'scheduled' ? 'scheduled' : 'on-demand',
+        loadSource: loadSource || '',
+      });
+    }
+
+    async function loadDemoFromDiskCsvs(base) {
+      const bust = `?t=${Date.now()}`;
+      const [staffText, attText, leaveText, holText] = await Promise.all([
+        fetch(base + 'staff.csv' + bust).then((r) => { if (!r.ok) throw new Error('staff'); return r.text(); }),
+        fetch(base + 'attendance.csv' + bust).then((r) => { if (!r.ok) throw new Error('att'); return r.text(); }),
+        fetch(base + 'leave.csv' + bust).then((r) => { if (!r.ok) throw new Error('leave'); return r.text(); }),
+        fetch(base + 'public_holidays.csv' + bust).then((r) => (r.ok ? r.text() : '')).catch(() => ''),
+      ]);
+      state.staff = parseCsv(staffText).rows;
+      state.attendance = parseCsv(attText).rows;
+      state.leave = parseCsv(leaveText).rows;
+      state.holidays = holText ? holidaysFromCsvRows(parseCsv(holText).rows) : [];
+      renderHolidays();
+      return ['staff.csv', 'attendance.csv', 'leave.csv', 'public_holidays.csv'];
+    }
+
+    async function loadDemoPackage(loadMode) {
+      const base = OCTOBER_SAMPLE_BASE;
+      let loadedVia = null;
+      let loadSource = '';
+
+      try {
+        loadedVia = await loadDemoFromDiskCsvs(base);
+        loadSource = 'disk-csv';
+      } catch (csvErr) {
+        try {
+          const bundleRes = await fetch(base + 'database_bundle.json?t=' + Date.now());
+          if (!bundleRes.ok) throw new Error('no bundle');
+          const bundle = await bundleRes.json();
+          state.staff = bundle.staff || [];
+          state.attendance = bundle.attendance || [];
+          state.leave = bundle.leave || [];
+          state.holidays = holidaysFromBundleList(bundle.public_holidays);
+          if (bundle.report_month) {
+            document.getElementById('reportMonth').value = bundle.report_month;
+          }
+          renderHolidays();
+          loadedVia = ['database_bundle.json'];
+          loadSource = 'bundle-json';
+        } catch (bundleErr) {
+          const embedded = getEmbeddedBundle();
+          if (embedded && applyBundleToState(embedded)) {
+            loadedVia = ['database_bundle.json (embedded in this HTML)'];
+            loadSource = 'embedded';
+          } else {
+            showBanner(
+              'Could not load demo CSVs from disk. Serve from output/ (http://localhost:8765/…), or pick files under Data import, or use the single-file HTML extract.',
+              'error'
+            );
+            return false;
+          }
+        }
+      }
+
+      if (!document.getElementById('reportMonth').value) {
+        document.getElementById('reportMonth').value = '2026-10';
+      }
+      if (loadedVia) recordDemoLoadMeta(loadedVia, loadMode, loadSource);
+      if (loadedVia.length === 4) {
+        stampDemoPackageLoads(loadMode, {
+          staff: loadedVia[0],
+          attendance: loadedVia[1],
+          leave: loadedVia[2],
+          holidays: loadedVia[3],
+        });
+      } else if (loadedVia.length === 1) {
+        const one = loadedVia[0];
+        stampDemoPackageLoads(loadMode, {
+          staff: one,
+          attendance: one,
+          leave: one,
+          holidays: one,
+        });
+      }
+      updateImportStatus();
+      setReportFiltersEnabled(state.staff.length > 0 && state.attendance.length > 0);
+      return true;
+    }
+
+    document.getElementById('loadDemo').addEventListener('click', async () => {
+      const ok = await loadDemoPackage('on-demand');
+      if (!ok) return;
+      hideBanner();
+      const srcNote =
+        state.demoLoadMeta?.loadSource === 'disk-csv'
+          ? 'Loaded from CSV files on disk. '
+          : state.demoLoadMeta?.loadSource === 'embedded'
+            ? 'Loaded from embedded bundle (open via local server to prefer disk CSVs). '
+            : '';
+      const holHint = state.holidays.length
+        ? `${state.holidays.length} HK public holiday(s) included. `
+        : '';
+      if (currentUser && state.staff.length > 0 && state.attendance.length > 0) {
+        generateReport();
+      }
+      showBanner(
+        `On demand: October 2026 sample loaded. ${srcNote}${holHint}Use Dashboard criteria to filter the register.`,
+        'success'
+      );
+    });
+
+    function leaveDatesMap(staffId, ym) {
+      const map = new Map();
+      const [y, m] = ym.split('-').map(Number);
+      const monthStart = new Date(y, m - 1, 1);
+      const monthEnd = new Date(y, m, 0);
+      for (const row of state.leave) {
+        if (row.staff_id !== staffId) continue;
+        const leaveType = (row.leave_type || 'leave').toLowerCase();
+        const start = new Date(row.start_date);
+        const end = new Date(row.end_date);
+        for (let d = new Date(Math.max(start, monthStart)); d <= monthEnd && d <= end; d.setDate(d.getDate() + 1)) {
+          const ds = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+          if (dateInMonth(ds, ym) && isWeekday(d)) {
+            map.set(ds, leaveType);
+          }
+        }
+      }
+      return map;
+    }
+
+    function sickDaysForStaff(staffId, ym) {
+      const map = leaveDatesMap(staffId, ym);
+      let total = 0;
+      for (const [ds, leaveType] of map) {
+        if (leaveType !== 'sick') continue;
+        if (!state.holidays.some((h) => h.date === ds)) total++;
+      }
+      return total;
+    }
+
+    function buildMonthlyReport(ym) {
+      if (state.cachedReportYm === ym && state.cachedReport.length) {
+        return state.cachedReport;
+      }
+      const grace = Number(document.getElementById('grace').value) || 0;
+      const officeStart = timeToMin(document.getElementById('officeStart').value);
+      const officeAmEnd = timeToMin(document.getElementById('lunchStart').value);
+      const officePmStart = timeToMin(document.getElementById('lunchEnd').value);
+      const officePmEnd = timeToMin(document.getElementById('officeEnd').value);
+      const amPmBoundary = timeToMin('13:30');
+      const staffMap = new Map(state.staff.map((s) => [s.staff_id, s]));
+      state.unmatched = 0;
+
+      const byStaffDate = {};
+      for (const row of state.attendance) {
+        if (!staffMap.has(row.staff_id)) {
+          state.unmatched++;
+          continue;
+        }
+        const key = row.staff_id + '|' + row.date;
+        if (!byStaffDate[key]) byStaffDate[key] = [];
+        byStaffDate[key].push(row);
+      }
+
+      const report = [];
+      for (const s of state.staff) {
+        const sickDays = sickDaysForStaff(s.staff_id, ym);
+        const leaveByDate = leaveDatesMap(s.staff_id, ym);
+        let lateEvents = 0;
+        let lateMinutes = 0;
+        let earlyEvents = 0;
+        let earlyMinutes = 0;
+
+        const nDays = daysInMonth(ym);
+        const [y, mo] = ym.split('-').map(Number);
+        for (let day = 1; day <= nDays; day++) {
+          const d = new Date(y, mo - 1, day);
+          const ds = `${y}-${pad(mo)}-${pad(day)}`;
+          if (!isWeekday(d)) continue;
+          if (state.holidays.some((h) => h.date === ds)) continue;
+          if (leaveByDate.has(ds)) continue;
+
+          const key = s.staff_id + '|' + ds;
+          const swipes = byStaffDate[key] || [];
+          const parsed = parseDaySwipes(
+            swipes, grace, officeStart, officeAmEnd, officePmStart, officePmEnd, amPmBoundary
+          );
+          if (parsed.am_late && parsed.am_in) {
+            lateEvents++;
+            lateMinutes += timeToMin(parsed.am_in) - (officeStart + grace);
+          }
+          if (parsed.am_early_out && parsed.am_out) {
+            earlyEvents++;
+            earlyMinutes += officeAmEnd - grace - timeToMin(parsed.am_out);
+          }
+          if (parsed.pm_early_out && parsed.pm_out) {
+            earlyEvents++;
+            earlyMinutes += officePmEnd - grace - timeToMin(parsed.pm_out);
+          }
+        }
+
+        report.push({
+          staff_id: s.staff_id,
+          name: s.name,
+          department: s.department,
+          late_events: lateEvents,
+          late_minutes: lateMinutes,
+          early_events: earlyEvents,
+          early_minutes: earlyMinutes,
+          sick_days: sickDays,
+          notes: sickDays ? 'Sick leave applied' : '',
+        });
+      }
+
+      report.sort((a, b) => a.department.localeCompare(b.department) || a.name.localeCompare(b.name));
+      state.cachedReportYm = ym;
+      state.cachedReport = report;
+      return report;
+    }
+
+    function applyReportView(options) {
+      const opts = options || {};
+      if (!state.staff.length || !state.attendance.length) return false;
+
+      const memberEl = document.getElementById('filterTeamMember');
+      const period = opts.ym
+        ? resolveReportPeriod(opts.ym)
+        : selectedReportPeriod();
+      if (!period.yms.length) return false;
+
+      const staffId = opts.staffId !== undefined ? opts.staffId : (memberEl ? memberEl.value : '');
+
+      let rows = period.isWholeYear
+        ? buildAggregatedReportForYms(period.yms)
+        : buildMonthlyReport(period.yms[0]);
+      if (currentUser && currentUser.role === 'dept_head') {
+        rows = filterReportForDept(rows, currentUser.department);
+      }
+      const deptFilterForRows = selectedDepartmentValue();
+      if (deptFilterForRows) {
+        rows = rows.filter((r) => r.department === deptFilterForRows);
+      }
+      if (staffId) {
+        rows = rows.filter((r) => r.staff_id === staffId);
+      }
+
+      const deptFilter = selectedDepartmentValue();
+      let staffForDaily = staffListForReportScope();
+      if (deptFilter) {
+        staffForDaily = staffForDaily.filter((s) => s.department === deptFilter);
+      }
+      if (staffId) {
+        staffForDaily = staffForDaily.filter((s) => s.staff_id === staffId);
+      }
+      const dailyRowsAll = period.isWholeYear
+        ? buildDailySwipeRowsForYms(staffForDaily, period.yms)
+        : buildDailySwipeRows(staffForDaily, period.yms[0]);
+      const reportType =
+        opts.reportType !== undefined
+          ? opts.reportType
+          : (document.getElementById('filterReportType')?.value || 'all');
+      const dailyRows = filterDailyRowsByReportType(dailyRowsAll, reportType);
+
+      state.lastReport = rows;
+      state.lastDailySwipeRowsAll = dailyRowsAll;
+      state.lastDailySwipeRows = dailyRows;
+      renderSwipeDayReport(dailyRows, period.label);
+      setStaffStatsActionsEnabled(!!dailyRows.length);
+
+      updateResultsCriteriaDisplay();
+      renderAttendanceAnalysis();
+      return true;
+    }
+
+    function monthKeyFromDate(dateStr) {
+      return String(dateStr || '').slice(0, 7);
+    }
+
+    function monthLabelFromYm(ym) {
+      const parts = String(ym || '').split('-').map(Number);
+      if (parts.length < 2 || !parts[0] || !parts[1]) return ym || '—';
+      return new Date(parts[0], parts[1] - 1, 1).toLocaleDateString('en-GB', {
+        month: 'long',
+        year: 'numeric',
+      });
+    }
+
+    function weekdayNameFromDate(dateStr) {
+      const parts = String(dateStr || '').split('-').map(Number);
+      if (parts.length < 3) return '';
+      return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString('en-GB', { weekday: 'long' });
+    }
+
+    function weekOfMonthBucket(dateStr) {
+      const day = Number(String(dateStr).slice(8, 10));
+      const ym = monthKeyFromDate(dateStr);
+      let span = '22–end';
+      if (day <= 7) span = '1–7';
+      else if (day <= 14) span = '8–14';
+      else if (day <= 21) span = '15–21';
+      return { key: `${ym}|${span}`, label: `${span} ${monthLabelFromYm(ym)}` };
+    }
+
+    function lateArrivalWindow(amIn) {
+      const mins = timeToMin(amIn);
+      if (!mins) return '';
+      if (mins <= 9 * 60 + 30) return '09:16–09:30';
+      if (mins <= 10 * 60) return '09:31–10:00';
+      if (mins <= 10 * 60 + 30) return '10:01–10:30';
+      return 'After 10:30';
+    }
+
+    function rankAnalysisGroups(rows, keyOf) {
+      const map = new Map();
+      for (const row of rows) {
+        const spec = keyOf(row);
+        if (!spec) continue;
+        const key = typeof spec === 'string' ? spec : spec.key;
+        const label = typeof spec === 'string' ? spec : spec.label;
+        if (!key || !label) continue;
+        if (!map.has(key)) map.set(key, { key, label, events: 0, people: new Set() });
+        const group = map.get(key);
+        group.events += 1;
+        group.people.add(row.staff_id);
+      }
+      return [...map.values()].map((group) => ({
+        key: group.key,
+        label: group.label,
+        events: group.events,
+        people: group.people.size,
+      }));
+    }
+
+    function analysisBarsHtml(groups, metric, max) {
+      return groups.map((group) => {
+        const value = group[metric];
+        const width = max ? Math.max(4, Math.round((value / max) * 100)) : 0;
+        const detail = metric === 'people'
+          ? `${group.people} people · ${group.events} late`
+          : `${group.events} day${group.events === 1 ? '' : 's'} · ${group.people} people`;
+        return `<div class="analysis-row"><span>${group.label}</span><span class="analysis-bar" aria-hidden="true"><i style="width:${width}%"></i></span><span>${detail}</span></div>`;
+      }).join('');
+    }
+
+    function renderAttendanceAnalysis() {
+      const host = document.getElementById('analysisBody');
+      if (!host) return;
+      const rows = state.lastDailySwipeRowsAll || [];
+      if (!rows.length) {
+        host.innerHTML = '<p class="empty-preview">Load data to see when sick leave and late arrivals peak.</p>';
+        return;
+      }
+      const sick = rows.filter((row) => row.on_leave && String(row.leave_type || '').toLowerCase() === 'sick');
+      const late = rows.filter((row) => row.am_late && row.am_in && row.am_in !== '—');
+      const months = new Set(rows.map((row) => monthKeyFromDate(row.date)).filter(Boolean));
+      const sickByPeriod = (months.size > 1
+        ? rankAnalysisGroups(sick, (row) => ({
+          key: monthKeyFromDate(row.date),
+          label: monthLabelFromYm(monthKeyFromDate(row.date)),
+        }))
+        : rankAnalysisGroups(sick, (row) => weekOfMonthBucket(row.date))
+      ).sort((a, b) => b.events - a.events || b.people - a.people || a.key.localeCompare(b.key));
+      const sickByWeekday = rankAnalysisGroups(sick, (row) => weekdayNameFromDate(row.date))
+        .sort((a, b) => b.events - a.events || b.people - a.people || a.label.localeCompare(b.label));
+      const lateByWeekday = rankAnalysisGroups(late, (row) => weekdayNameFromDate(row.date))
+        .sort((a, b) => b.people - a.people || b.events - a.events || a.label.localeCompare(b.label));
+      const lateByWindow = rankAnalysisGroups(late, (row) => lateArrivalWindow(row.am_in))
+        .sort((a, b) => b.people - a.people || b.events - a.events || a.label.localeCompare(b.label));
+
+      const sickPeak = sickByPeriod[0];
+      const latePeak = lateByWeekday[0];
+      const windowPeak = lateByWindow[0];
+      const sickMax = sickByPeriod.reduce((max, group) => Math.max(max, group.events), 0);
+      const lateMax = lateByWeekday.reduce((max, group) => Math.max(max, group.people), 0);
+      const sickHeadline = sickPeak
+        ? `${sickPeak.label}<span>${sickPeak.events} sick day${sickPeak.events === 1 ? '' : 's'} · ${sickPeak.people} staff</span>`
+        : 'No sick leave in this selection';
+      const lateHeadline = latePeak
+        ? `${latePeak.label}<span>${latePeak.people} staff late · ${latePeak.events} arrival${latePeak.events === 1 ? '' : 's'}${windowPeak ? ` · most clock in ${windowPeak.label}` : ''}</span>`
+        : 'No late arrivals in this selection';
+
+      host.innerHTML = `
+        <article class="analysis-card">
+          <h3>1. Peak period for sick leave</h3>
+          <p class="analysis-peak">${sickHeadline}</p>
+          <p class="status">${months.size > 1 ? 'By month' : 'By part of the month'}, ranked by sick days.</p>
+          ${sickByPeriod.length ? analysisBarsHtml(sickByPeriod.slice(0, 6), 'events', sickMax) : ''}
+          ${sickByWeekday[0] ? `<p class="status" style="margin-top:0.65rem;">Weekday with the most sick leave: <strong>${sickByWeekday[0].label}</strong> (${sickByWeekday[0].events} day${sickByWeekday[0].events === 1 ? '' : 's'}).</p>` : ''}
+        </article>
+        <article class="analysis-card late">
+          <h3>2. When the most people are late</h3>
+          <p class="analysis-peak">${lateHeadline}</p>
+          <p class="status">By weekday, ranked by number of people. Late means a morning clock-in after 09:15.</p>
+          ${lateByWeekday.length ? analysisBarsHtml(lateByWeekday, 'people', lateMax) : ''}
+        </article>`;
+    }
+
+    function generateReport() {
+      hideBanner();
+      if (!state.staff.length) {
+        showBanner('Please import staff data first.', 'error');
+        return;
+      }
+      if (!state.attendance.length) {
+        showBanner('We could not find any attendance rows. Upload a file with at least one swipe.', 'error');
+        return;
+      }
+
+      const ym = document.getElementById('reportMonth').value;
+      state.cachedReportYm = '';
+      state.cachedReport = [];
+      const report = buildMonthlyReport(ym);
+
+      refreshFilterPeriodOptions(ym);
+      refreshFilterDepartmentOptions();
+      refreshFilterTeamOptions('');
+
+      applyReportView({ ym, staffId: '', skipSummary: true });
+
+      let msg = `${ym} report is ready — ${state.lastReport.length} staff shown (use Dashboard criteria to filter).`;
+      if (currentUser && currentUser.role === 'hr') {
+        msg = `${ym} report is ready — ${report.length} staff in org totals.`;
+      }
+      if (state.unmatched) msg += ` ${state.unmatched} attendance rows were skipped (unknown Staff ID).`;
+      if (currentUser && currentUser.role === 'hr' && !state.holidays.length) {
+        msg += ' No public holidays loaded — upload Public holidays CSV if you use a statutory calendar.';
+      }
+      showBanner(msg, 'success');
+      updateResultsCriteriaDisplay();
+    }
+
+    document.getElementById('filterReportPeriod').addEventListener('change', () => {
+      state.cachedReportYm = '';
+      state.cachedReport = [];
+      const pv = document.getElementById('filterReportPeriod').value;
+      if (pv && pv !== WHOLE_YEAR_PERIOD) {
+        document.getElementById('reportMonth').value = pv;
+      }
+      if (state.lastReport.length || state.attendance.length) {
+        applyReportView();
+      }
+    });
+    document.getElementById('filterDepartment').addEventListener('change', () => {
+      refreshFilterTeamOptions(document.getElementById('filterTeamMember')?.value || '');
+      if (state.attendance.length) applyReportView();
+    });
+    document.getElementById('filterTeamMember').addEventListener('change', () => {
+      if (state.attendance.length) applyReportView();
+    });
+    document.getElementById('attendanceDetailWrap').addEventListener('click', (e) => {
+      const th = e.target.closest('th[data-sort-key]');
+      if (th) onLedgerSortHeaderActivate(th.dataset.sortKey);
+    });
+    document.getElementById('attendanceDetailWrap').addEventListener('keydown', (e) => {
+      const th = e.target.closest('th[data-sort-key]');
+      if (th && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        onLedgerSortHeaderActivate(th.dataset.sortKey);
+      }
+    });
+
+    document.getElementById('filterReportType').addEventListener('change', () => {
+      if (!state.lastDailySwipeRowsAll.length && state.attendance.length) {
+        applyReportView();
+        return;
+      }
+      const period = selectedReportPeriod();
+      const type = document.getElementById('filterReportType').value || 'all';
+      state.lastDailySwipeRows = filterDailyRowsByReportType(state.lastDailySwipeRowsAll, type);
+      renderSwipeDayReport(state.lastDailySwipeRows, period.label);
+      setStaffStatsActionsEnabled(
+        !!(state.lastDailySwipeRows.length || state.lastDailySwipeRowsAll.length)
+      );
+      updateResultsCriteriaDisplay();
+    });
+
+    document.getElementById('showStaffStatsBtn').addEventListener('click', () => {
+      openAttendanceStatsChartWindow();
+    });
+
+    document.getElementById('downloadAttendanceCsvBtn').addEventListener('click', () => {
+      const period = selectedReportPeriod();
+      const ymSlug = periodCsvSlug(period);
+      const dept = currentUser && currentUser.department ? currentUser.department.replace(/\s+/g, '-') : 'dept';
+      const scopeStaff = currentUser?.department
+        ? state.staff.filter((s) => s.department === currentUser.department)
+        : state.staff;
+      const rows = state.lastDailySwipeRows.length
+        ? state.lastDailySwipeRows
+        : buildDailySwipeRowsForYms(scopeStaff, period.yms);
+      if (!rows.length) {
+        showBanner('No attendance to download. Load data and adjust Dashboard criteria.', 'error');
+        return;
+      }
+      downloadAttendanceCsv(rows, `${ymSlug}-${dept}-attendance`);
+    });
+
+    function warnIfNotServedOverHttp() {
+      if (location.protocol === 'file:') {
+        showLoginBanner(
+          'Open this demo via http://localhost:8765/group7-monthly-absence-report-prototype.html (run python3 -m http.server 8765 inside the demo folder). file:// breaks ticker links, statistics chart, and disk CSV load.'
+        );
+      }
+    }
+
+    renderDeptHeadTicker();
+    renderHolidays();
+    updateImportStatus();
+    renderDemoAccountsTable();
+    warnIfNotServedOverHttp();
+    restoreSession();
+  </script>
+</body>
+</html>

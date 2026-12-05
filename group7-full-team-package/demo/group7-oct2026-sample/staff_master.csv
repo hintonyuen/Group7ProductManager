@@ -1,0 +1,26 @@
+staff_id,name,department,grading,work_email,portal_role
+E101,Dana Lee,HR,G6,,
+E102,Elliot Ng,HR,G5,,
+E103,Fiona Cheung,HR,G4,,
+E104,George Lam,HR,G5,,
+E105,Hannah Yuen,HR,G4,,
+E106,Ian Mok,HR,G3,,
+E107,Jenny Ho,HR,G5,,
+E108,Kevin Tam,HR,G4,,
+E109,Linda Wu,HR,G6,,
+E110,Marcus Siu,HR,G5,,
+E201,Sam Cheng,IT,G6,sam.ithead@demo.local,dept_head
+E202,Tina Lo,IT,G5,,
+E203,Victor Man,IT,G4,,
+E204,Wendy Pang,IT,G5,,
+E205,York Tsang,IT,G3,,
+E301,Frank Lee,Facilities,G6,fm.head@demo.local,dept_head
+E302,Gloria Au,Facilities,G5,,
+E303,Henry Chiu,Facilities,G4,,
+E304,Irene So,Facilities,G5,,
+E305,Jason Tse,Facilities,G3,,
+E401,Patricia Cheung,Finance,G6,finance.head@demo.local,dept_head
+E402,Quentin Lau,Finance,G5,,
+E403,Rachel Poon,Finance,G4,,
+E404,Steven Kwok,Finance,G5,,
+E405,Teresa Fung,Finance,G3,,

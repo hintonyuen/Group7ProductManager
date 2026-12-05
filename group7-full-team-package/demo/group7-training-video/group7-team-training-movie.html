@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Group 7 — Training movie (slides + voice)</title>
+  <style>
+    :root {
+      --navy: #1a2b4a;
+      --teal: #0d9488;
+      --gold: #c9a227;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: system-ui, "PingFang HK", "Segoe UI", sans-serif; background: #0a1020; color: #fff; }
+    .shell { height: 100%; display: flex; flex-direction: column; }
+    .stage {
+      flex: 1; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse at 30% 20%, #2a4a6a 0%, var(--navy) 45%, #061018 100%);
+    }
+    .slide {
+      position: absolute; inset: 0; opacity: 0; pointer-events: none;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(1.5rem, 6vw, 4rem);
+      transition: opacity 0.6s ease;
+    }
+    .slide.on { opacity: 1; }
+    .slide h2 {
+      font-size: clamp(1.75rem, 4.5vw, 2.75rem); margin: 0 0 1rem;
+      border-bottom: 4px solid var(--gold); padding-bottom: 0.4rem; max-width: 42rem;
+    }
+    .slide .en { font-size: clamp(1rem, 2.2vw, 1.2rem); line-height: 1.55; max-width: 44rem; opacity: 0.92; }
+    .slide .yue { margin-top: 1rem; font-size: clamp(1.05rem, 2.3vw, 1.25rem); line-height: 1.65; max-width: 44rem; color: #e8f4f2; }
+    .slide ul { margin: 0.4rem 0; padding-left: 1.2rem; }
+    .slide li { margin: 0.35rem 0; }
+    .slide code { background: rgba(0,0,0,0.35); padding: 0.12rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+    .badge {
+      position: absolute; top: 1rem; right: 1rem; font-size: 0.75rem;
+      background: rgba(13,148,136,0.35); border: 1px solid var(--teal); padding: 0.25rem 0.6rem; border-radius: 999px;
+    }
+    .subs {
+      min-height: 3.25rem; padding: 0.65rem 1.25rem; background: rgba(0,0,0,0.55);
+      font-size: clamp(0.95rem, 2vw, 1.1rem); line-height: 1.45; text-align: center;
+      border-top: 2px solid var(--gold);
+    }
+    .bar {
+      display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;
+      padding: 0.55rem 1rem; background: #111827;
+    }
+    button {
+      background: var(--teal); color: #fff; border: none; padding: 0.5rem 1rem;
+      border-radius: 8px; font-size: 0.95rem; cursor: pointer; font-weight: 600;
+    }
+    button.ghost { background: transparent; border: 1px solid rgba(255,255,255,0.3); font-weight: 500; }
+    select { padding: 0.4rem 0.5rem; border-radius: 6px; border: 1px solid #374151; background: #1f2937; color: #fff; }
+    input[type="range"] { flex: 1; min-width: 120px; max-width: 280px; }
+    .time { font-size: 0.8rem; opacity: 0.85; font-variant-numeric: tabular-nums; min-width: 7.5rem; }
+    .overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; background: rgba(10,16,32,0.88);
+      z-index: 5; gap: 1rem;
+    }
+    .overlay.hidden { display: none; }
+    .overlay h1 { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 600; }
+    .overlay p { margin: 0; opacity: 0.85; max-width: 28rem; text-align: center; line-height: 1.5; }
+    .big-play { font-size: 1.1rem; padding: 0.75rem 1.5rem; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="stage" id="stage">
+      <span class="badge" id="langBadge">粵語</span>
+      <div class="overlay" id="overlay">
+        <h1>Group 7 出勤儀表板培訓</h1>
+        <p>Slides + synced voiceover (~2 min). Not audio-only — press Play to watch.</p>
+        <button type="button" class="big-play" id="overlayPlay">▶ Play training</button>
+      </div>
+      <section class="slide on" data-i="0">
+        <h2>1 · 歡迎 Welcome</h2>
+        <p class="en">Workforce Attendance Hub — Group 7 workshop demo (Oct 2026 sample data).</p>
+        <p class="yue">歡迎參加培訓。呢個係工作坊原型，示範資料，唔係正式系統。</p>
+      </section>
+      <section class="slide" data-i="1">
+        <h2>2 · 唯一守則 One rule</h2>
+        <ul class="yue">
+          <li>人人都用同一個 <code>group7-full-team-package.zip</code></li>
+          <li><strong>唔好</strong>雙擊 HTML（<code>file://</code> 會壞 chart / ticker）</li>
+          <li>一定要先行本機 server，再用 <code>localhost</code></li>
+        </ul>
+      </section>
+      <section class="slide" data-i="2">
+        <h2>3 · 點樣開啟 Start demo</h2>
+        <ul>
+          <li><strong>Mac:</strong> <code>start-demo-mac.command</code></li>
+          <li><strong>Windows:</strong> <code>start-demo-windows.bat</code></li>
+        </ul>
+        <p class="yue"><code>http://localhost:8765/group7-monthly-absence-report-prototype.html</code></p>
+      </section>
+      <section class="slide" data-i="3">
+        <h2>4 · 登入同試用 Sign in</h2>
+        <ul class="yue">
+          <li>HR：<code>hr@demo.local</code> / <code>demo123</code> → Load demo data</li>
+          <li>部門主管：登入後自動載入</li>
+          <li>試統計圖、CSV、ticker（要登入先見）</li>
+        </ul>
+      </section>
+      <section class="slide" data-i="4">
+        <h2>5 · 支援 Support</h2>
+        <p class="yue">出問題：確認 localhost、server 喺 <code>demo/</code>、已登入。睇 TROUBLESHOOTING 同 team user guide。</p>
+        <p class="en">Feedback: role, screen, must-fix vs nice-to-have.</p>
+      </section>
+    </div>
+    <div class="subs" id="subs" aria-live="polite"></div>
+    <div class="bar">
+      <button type="button" id="playBtn">▶ Play</button>
+      <button type="button" id="pauseBtn" class="ghost">Pause</button>
+      <select id="track" title="Voice track">
+        <option value="yue">粵語旁白</option>
+        <option value="en">English</option>
+      </select>
+      <input type="range" id="seek" min="0" max="1000" value="0" />
+      <span class="time" id="timeLabel">0:00 / 0:00</span>
+      <button type="button" id="fsBtn" class="ghost">Fullscreen</button>
+    </div>
+  </div>
+  <audio id="audio" preload="auto"></audio>
+  <script>
+    const TRACKS = {
+      yue: {
+        src: 'group7-demo-training-vo-yue.mp3',
+        label: '粵語',
+        cues: [0, 18, 42, 68, 98],
+        subs: [
+          '歡迎參加 Workforce Attendance Hub 培訓。Group 7 工作坊示範資料，只供試用。',
+          '唔好雙擊儀表板 HTML；要先開本機示範伺服器，用 localhost。',
+          'Mac 用 .command，Windows 用 .bat；瀏覽器開 localhost:8765 儀表板網址。',
+          'HR 載入示範資料；主管自動載入；試統計圖同 quick links。',
+          '有問題查 TROUBLESHOOTING；多謝試用，歡迎回饋產品團隊。'
+        ]
+      },
+      en: {
+        src: 'group7-demo-training-vo-en.mp3',
+        label: 'English',
+        cues: [0, 17, 38, 60, 88],
+        subs: [
+          'Welcome — workshop prototype with sample October 2026 data.',
+          'Do not double-click HTML; start the local demo server first.',
+          'Run start-demo-mac.command or .bat; open localhost:8765 dashboard URL.',
+          'HR loads demo data; dept heads auto-load; try chart and ticker.',
+          'See TROUBLESHOOTING; send feedback to the product team.'
+        ]
+      }
+    };
+
+    const audio = document.getElementById('audio');
+    const trackSel = document.getElementById('track');
+    const slides = [...document.querySelectorAll('.slide')];
+    const subs = document.getElementById('subs');
+    const seek = document.getElementById('seek');
+    const timeLabel = document.getElementById('timeLabel');
+    const langBadge = document.getElementById('langBadge');
+    const overlay = document.getElementById('overlay');
+    let cur = TRACKS.yue;
+    let slideIdx = 0;
+
+    function fmt(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + String(s).padStart(2, '0');
+    }
+
+    function showSlide(i) {
+      slideIdx = i;
+      slides.forEach((el, j) => el.classList.toggle('on', j === i));
+      subs.textContent = cur.subs[i] || '';
+    }
+
+    function slideForTime(t) {
+      const c = cur.cues;
+      for (let i = c.length - 1; i >= 0; i--) if (t >= c[i]) return i;
+      return 0;
+    }
+
+    function loadTrack(key) {
+      cur = TRACKS[key];
+      audio.src = cur.src;
+      audio.load();
+      langBadge.textContent = cur.label;
+      showSlide(0);
+      seek.value = 0;
+      updateTime();
+    }
+
+    function updateTime() {
+      const d = audio.duration || 0;
+      const t = audio.currentTime || 0;
+      timeLabel.textContent = fmt(t) + ' / ' + (d ? fmt(d) : '—:—');
+      if (d) seek.value = Math.round((t / d) * 1000);
+    }
+
+    function play() {
+      overlay.classList.add('hidden');
+      audio.play().catch(() => alert('Could not play audio. Keep this HTML in the same folder as the MP3 files.'));
+    }
+
+    trackSel.onchange = () => {
+      const wasPlaying = !audio.paused;
+      loadTrack(trackSel.value);
+      if (wasPlaying) play();
+    };
+
+    audio.ontimeupdate = () => {
+      updateTime();
+      const i = slideForTime(audio.currentTime);
+      if (i !== slideIdx) showSlide(i);
+    };
+    audio.onended = () => showSlide(slides.length - 1);
+
+    seek.oninput = () => {
+      if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration;
+    };
+
+    document.getElementById('playBtn').onclick = play;
+    document.getElementById('pauseBtn').onclick = () => audio.pause();
+    document.getElementById('overlayPlay').onclick = play;
+    document.getElementById('fsBtn').onclick = () => {
+      const el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen();
+    };
+
+    loadTrack('yue');
+    subs.textContent = cur.subs[0];
+  </script>
+</body>
+</html>

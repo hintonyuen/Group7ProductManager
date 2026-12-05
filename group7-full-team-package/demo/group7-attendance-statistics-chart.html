@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Attendance statistics</title>
+  <style>
+    :root {
+      --navy: #1a2b4a;
+      --teal: #0d9488;
+      --gold: #c9a227;
+      --bone: #f5f2eb;
+      --border: #d4cfc4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bone);
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .logo { height: 56px; width: auto; background: transparent; flex: 0 0 auto; }
+    header h1 { margin: 0 0 0.25rem; font-size: 1.15rem; }
+    header p { margin: 0.15rem 0 0; font-size: 0.88rem; opacity: 0.92; }
+    main { max-width: 820px; margin: 0 auto; padding: 1.25rem; }
+    section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      margin: 0 0 0.85rem;
+      font-size: 0.95rem;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.4rem;
+    }
+    .chart-type-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.75rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .chart-type-row label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .chart-type-row select {
+      min-width: 14rem;
+      padding: 0.45rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .stats-sub {
+      margin: 0 0 0.85rem;
+      font-size: 0.82rem;
+      color: #4b5563;
+    }
+    .stats-highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 0.25rem;
+    }
+    @media (max-width: 640px) {
+      .stats-highlight-grid { grid-template-columns: 1fr; }
+    }
+    .stats-highlight {
+      background: #faf9f7;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .stats-highlight strong {
+      display: block;
+      font-size: 1.65rem;
+      line-height: 1.2;
+      color: var(--navy);
+    }
+    .stats-highlight.late strong { color: #b91c1c; }
+    .stats-highlight.early strong { color: #c2410c; }
+    .stats-highlight.sick strong { color: #9f1239; }
+    .stats-highlight span { font-size: 0.8rem; color: #6b7280; }
+    .stats-bar-row {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr 4.5rem;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.82rem;
+    }
+    .stats-bar-track {
+      height: 1.15rem;
+      background: #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .stats-bar-fill { height: 100%; border-radius: 4px; min-width: 2px; }
+    .vchart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 0.35rem;
+      height: 220px;
+      padding: 0.5rem 0 2rem;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 0.5rem;
+    }
+    .vchart-col {
+      flex: 1;
+      max-width: 4.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .vchart-bar {
+      width: 100%;
+      border-radius: 4px 4px 0 0;
+      min-height: 2px;
+    }
+    .vchart-label {
+      font-size: 0.65rem;
+      text-align: center;
+      color: #4b5563;
+      margin-top: 0.35rem;
+      line-height: 1.2;
+      max-width: 4.25rem;
+    }
+    .vchart-pct {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+    .bar-chart-panel {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 0.5rem;
+      margin: 0.25rem 0 0.75rem;
+    }
+    .bar-y-axis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 220px;
+      font-size: 0.68rem;
+      color: #6b7280;
+      text-align: right;
+      padding: 0 0.25rem 2rem 0;
+    }
+    .bar-plot {
+      position: relative;
+      height: 220px;
+      padding: 0 0.25rem 2rem;
+      border-left: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+    }
+    .bar-grid {
+      position: absolute;
+      inset: 0 0 2rem 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .bar-grid span {
+      display: block;
+      border-top: 1px dashed #e5e7eb;
+      width: 100%;
+    }
+    .bar-columns {
+      position: absolute;
+      inset: 0 0 2rem 0.5rem;
+      right: 0.25rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 0.35rem;
+    }
+    .bar-col {
+      flex: 1;
+      max-width: 3.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+    }
+    .bar-col-value {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.15rem;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .bar-col-bar {
+      width: 72%;
+      border-radius: 4px 4px 0 0;
+      min-height: 3px;
+    }
+    .bar-col-label {
+      position: absolute;
+      bottom: 0.15rem;
+      font-size: 0.62rem;
+      text-align: center;
+      color: #4b5563;
+      line-height: 1.15;
+      max-width: 4rem;
+      transform: translateX(-50%);
+      left: 50%;
+    }
+    .bar-col-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      min-width: 0;
+    }
+    .bar-x-labels {
+      position: absolute;
+      left: 2.5rem;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 0.75rem;
+      font-size: 0.62rem;
+      color: #4b5563;
+    }
+    .stacked-wrap { margin: 0.5rem 0 0.75rem; }
+    .stacked-bar {
+      display: flex;
+      height: 2rem;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .stacked-seg { min-width: 2px; height: 100%; }
+    .stacked-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.78rem;
+      margin-top: 0.65rem;
+    }
+    .stacked-legend span { display: inline-flex; align-items: center; gap: 0.3rem; }
+    .stacked-legend i {
+      display: inline-block;
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 2px;
+    }
+    .donut-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      justify-content: center;
+    }
+    .donut-legend {
+      flex: 1;
+      min-width: 12rem;
+      font-size: 0.82rem;
+    }
+    .donut-legend div {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+    .donut-legend i {
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .lollipop-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      height: 240px;
+      padding-bottom: 2.5rem;
+      border-bottom: 2px solid var(--border);
+      position: relative;
+    }
+    .lollipop-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      position: relative;
+    }
+    .lollipop-stem {
+      width: 3px;
+      border-radius: 2px;
+      min-height: 4px;
+    }
+    .lollipop-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      margin-bottom: -7px;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+    }
+    .lollipop-label {
+      position: absolute;
+      bottom: -2.2rem;
+      font-size: 0.62rem;
+      text-align: center;
+      max-width: 4rem;
+      line-height: 1.15;
+      color: #4b5563;
+    }
+    .stats-footnote {
+      margin: 0.85rem 0 0;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+    .empty {
+      padding: 2rem 1rem;
+      text-align: center;
+      color: #6b7280;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #6b7280;
+      padding: 0 1rem 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="group7-company-logo.svg" alt="Group 7" />
+    <div>
+    <h1 id="pageTitle">Attendance statistics</h1>
+    <p id="pageSubtitle">Group 7 · Workshop prototype</p>
+    </div>
+  </header>
+  <main id="mainContent"><p class="empty">Loading…</p></main>
+  <footer>Close this window when finished · keep the dashboard tab open in the same browser</footer>
+  <script>
+    const STORAGE_KEY = 'group7_attendance_stats_chart_v1';
+    const CHART_TYPE_KEY = 'group7_attendance_chart_type';
+    const DEFAULT_CHART_TYPE = 'horizontal';
+
+    const SERIES_DEF = [
+      { label: 'Late', countKey: 'late', pctKey: 'pctLate', cls: 'late', color: '#dc2626' },
+      { label: 'Early out', countKey: 'earlyOut', pctKey: 'pctEarly', cls: 'early', color: '#ea580c' },
+      { label: 'Sick leave', countKey: 'sick', pctKey: 'pctSick', cls: 'sick', color: '#be185d' },
+      { label: 'On time', countKey: 'onTime', pctKey: 'pctOnTime', cls: 'on_time', color: '#059669' },
+      { label: 'Other leave', countKey: 'otherLeave', pctKey: 'pctOtherLeave', cls: 'other_leave', color: '#7c3aed' },
+      { label: 'No clock', countKey: 'noClock', pctKey: 'pctNoClock', cls: 'no_clock', color: '#6b7280' },
+    ];
+
+    const CHART_TYPE_OPTIONS = [
+      { value: 'horizontal', label: 'Horizontal bar (default)' },
+      { value: 'bar', label: 'Bar chart' },
+      { value: 'pie', label: 'Pie chart' },
+      { value: 'stacked', label: 'Stacked composition bar' },
+      { value: 'lollipop', label: 'Lollipop' },
+    ];
+
+    function seriesFromStats(s) {
+      return SERIES_DEF.map((d) => ({
+        label: d.label,
+        count: s[d.countKey] || 0,
+        pct: s[d.pctKey] || 0,
+        cls: d.cls,
+        color: d.color,
+      }));
+    }
+
+    function statsBarRow(label, count, percent, color) {
+      const width = Math.min(100, Math.max(0, percent));
+      return `<div class="stats-bar-row">
+        <span>${label}</span>
+        <div class="stats-bar-track"><div class="stats-bar-fill" style="width:${width}%;background:${color}"></div></div>
+        <span><strong>${percent}%</strong> (${count})</span>
+      </div>`;
+    }
+
+    function chartHorizontal(series) {
+      return series.map((row) => statsBarRow(row.label, row.count, row.pct, row.color)).join('');
+    }
+
+    function chartBar(series) {
+      const yTicks = [100, 75, 50, 25, 0];
+      const yHtml = yTicks.map((t) => `<span>${t}%</span>`).join('');
+      let cols = '';
+      let xLabels = '';
+      for (const row of series) {
+        const h = Math.min(100, Math.max(0, row.pct));
+        cols += `<div class="bar-col-wrap">
+          <div class="bar-col">
+            <span class="bar-col-value">${row.pct}%<br><span style="font-weight:500;color:#6b7280">(${row.count})</span></span>
+            <div class="bar-col-bar" style="height:${h}%;background:${row.color}" title="${row.label}: ${row.count}"></div>
+          </div>
+        </div>`;
+        xLabels += `<span style="flex:1;max-width:3.75rem;text-align:center">${row.label}</span>`;
+      }
+      const gridLines = yTicks.slice(0, -1).map(() => '<span></span>').join('');
+      return `<div class="bar-chart-panel" role="img" aria-label="Bar chart — percent of weekdays">
+        <div class="bar-y-axis">${yHtml}</div>
+        <div>
+          <div class="bar-plot">
+            <div class="bar-grid">${gridLines}</div>
+            <div class="bar-columns">${cols}</div>
+          </div>
+          <div class="bar-x-labels">${xLabels}</div>
+        </div>
+      </div>`;
+    }
+
+    function chartStacked(series) {
+      const sum = series.reduce((n, r) => n + r.count, 0) || 1;
+      let segs = '';
+      let legend = '';
+      for (const row of series) {
+        if (!row.count) continue;
+        const w = (row.count / sum) * 100;
+        segs += `<div class="stacked-seg" style="width:${w}%;background:${row.color}" title="${row.label}: ${row.count} (${row.pct}% of weekdays)"></div>`;
+        legend += `<span><i style="background:${row.color}"></i>${row.label} (${row.count})</span>`;
+      }
+      return `<div class="stacked-wrap">
+        <div class="stacked-bar">${segs}</div>
+        <div class="stacked-legend">${legend}</div>
+        <p class="stats-sub" style="margin-top:0.5rem;">Segment width = share of flagged rows (counts may overlap for late vs early out on the same day).</p>
+      </div>`;
+    }
+
+    function polarToCartesian(cx, cy, r, angleRad) {
+      return { x: cx + r * Math.cos(angleRad), y: cy + r * Math.sin(angleRad) };
+    }
+
+    function pieSlicePath(cx, cy, r, start, end) {
+      const p1 = polarToCartesian(cx, cy, r, start);
+      const p2 = polarToCartesian(cx, cy, r, end);
+      const large = end - start > Math.PI ? 1 : 0;
+      return `M ${cx} ${cy} L ${p1.x} ${p1.y} A ${r} ${r} 0 ${large} 1 ${p2.x} ${p2.y} Z`;
+    }
+
+    function chartPie(series) {
+      const slices = series.filter((r) => r.count > 0);
+      const sum = slices.reduce((n, r) => n + r.count, 0) || 1;
+      const cx = 120;
+      const cy = 120;
+      const r = 96;
+      let angle = -Math.PI / 2;
+      let paths = '';
+      let legend = '';
+      for (const row of slices) {
+        const span = (row.count / sum) * Math.PI * 2;
+        const end = angle + span;
+        const share = Math.round((row.count / sum) * 1000) / 10;
+        paths += `<path d="${pieSlicePath(cx, cy, r, angle, end)}" fill="${row.color}" stroke="#fff" stroke-width="1.5"><title>${row.label}: ${row.count} (${row.pct}% of weekdays)</title></path>`;
+        legend += `<div><i style="background:${row.color}"></i><span>${row.label} — <strong>${share}%</strong> of slices · ${row.pct}% weekdays (${row.count})</span></div>`;
+        angle = end;
+      }
+      const svg = `<svg width="240" height="240" viewBox="0 0 240 240" aria-label="Pie chart">
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="#f3f4f6"/>
+        ${paths}
+      </svg>`;
+      return `<div class="donut-layout"><div>${svg}</div><div class="donut-legend">${legend}</div></div>
+        <p class="stats-sub" style="margin-top:0.5rem;">Slice size = share of category counts (late/early may overlap across weekdays).</p>`;
+    }
+
+    function chartLollipop(series) {
+      const maxPct = Math.max(1, ...series.map((r) => r.pct));
+      let html = '<div class="lollipop-chart" role="img" aria-label="Lollipop chart">';
+      for (const row of series) {
+        const h = Math.round((row.pct / maxPct) * 85);
+        html += `<div class="lollipop-col">
+          <div class="lollipop-dot" style="background:${row.color};margin-bottom:0"></div>
+          <div class="lollipop-stem" style="height:${h}%;background:${row.color}"></div>
+          <span class="lollipop-label">${row.label}<br>${row.pct}%</span>
+        </div>`;
+      }
+      return html + '</div>';
+    }
+
+    function renderDistribution(chartType, s) {
+      const series = seriesFromStats(s);
+      switch (chartType) {
+        case 'bar':
+        case 'vertical':
+          return chartBar(series);
+        case 'pie':
+          return chartPie(series);
+        case 'stacked':
+          return chartStacked(series);
+        case 'lollipop':
+          return chartLollipop(series);
+        case 'horizontal':
+        default:
+          return chartHorizontal(series);
+      }
+    }
+
+    let activePayload = null;
+    let activeChartType = DEFAULT_CHART_TYPE;
+
+    function mountChartArea() {
+      const mount = document.getElementById('chartMount');
+      if (!mount || !activePayload) return;
+      mount.innerHTML = renderDistribution(activeChartType, activePayload.stats);
+    }
+
+    function onChartTypeChange(value) {
+      activeChartType = value || DEFAULT_CHART_TYPE;
+      try {
+        localStorage.setItem(CHART_TYPE_KEY, activeChartType);
+      } catch (e) { /* ignore */ }
+      mountChartArea();
+    }
+
+    function render(payload) {
+      activePayload = payload;
+      const s = payload.stats;
+      try {
+        const saved = localStorage.getItem(CHART_TYPE_KEY);
+        if (saved === 'vertical') activeChartType = 'bar';
+        else if (saved === 'donut') activeChartType = 'pie';
+        else if (saved && CHART_TYPE_OPTIONS.some((o) => o.value === saved)) activeChartType = saved;
+      } catch (e) { /* ignore */ }
+
+      document.getElementById('pageTitle').textContent = `Attendance statistics — ${payload.title}`;
+      document.getElementById('pageSubtitle').textContent =
+        `Group 7 · Period: ${payload.period} · ${payload.department || 'All departments'} · ${s.total} weekday row(s) in scope`;
+
+      const options = CHART_TYPE_OPTIONS.map(
+        (o) => `<option value="${o.value}"${o.value === activeChartType ? ' selected' : ''}>${o.label}</option>`
+      ).join('');
+
+      document.getElementById('mainContent').innerHTML = `
+        <section>
+          <h2>Key metrics</h2>
+          <div class="stats-highlight-grid">
+            <div class="stats-highlight late"><strong>${s.pctLate}%</strong><span>Late</span></div>
+            <div class="stats-highlight early"><strong>${s.pctEarly}%</strong><span>Early out</span></div>
+            <div class="stats-highlight sick"><strong>${s.pctSick}%</strong><span>Sick leave</span></div>
+          </div>
+        </section>
+        <section>
+          <h2>Distribution</h2>
+          <div class="chart-type-row">
+            <label>Chart type
+              <select id="chartTypeSelect">${options}</select>
+            </label>
+          </div>
+          <p class="stats-sub">Percent share of weekdays in scope (counts in parentheses on bar view).</p>
+          <div id="chartMount"></div>
+          <p class="stats-footnote">Default is horizontal bar. Late and early out can overlap on the same day. Re-open from the dashboard after changing period or team member.</p>
+        </section>`;
+
+      document.getElementById('chartTypeSelect').addEventListener('change', (e) => {
+        onChartTypeChange(e.target.value);
+      });
+      mountChartArea();
+    }
+
+    function decodeStatsPayloadFromUrl(hash) {
+      if (!hash || hash.charAt(0) !== '#') return null;
+      try {
+        const bin = atob(hash.slice(1));
+        const json = decodeURIComponent(
+          bin
+            .split('')
+            .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+            .join('')
+        );
+        return JSON.parse(json);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function readStatsPayload() {
+      const fromHash = decodeStatsPayloadFromUrl(location.hash);
+      if (fromHash && fromHash.stats) return fromHash;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.stats) return parsed;
+        }
+      } catch (e) { /* ignore */ }
+      return null;
+    }
+
+    const payload = readStatsPayload();
+
+    if (!payload || !payload.stats) {
+      document.getElementById('mainContent').innerHTML =
+        '<section><p class="empty">No chart data found. Click <strong>View statistics chart</strong> on the dashboard (allow pop-ups). Serve both HTML files from the same <code>output/</code> folder over HTTP (e.g. <code>http://localhost:8765/…</code>), not as separate <code>file://</code> tabs.</p></section>';
+    } else {
+      render(payload);
+    }
+  </script>
+</body>
+</html>

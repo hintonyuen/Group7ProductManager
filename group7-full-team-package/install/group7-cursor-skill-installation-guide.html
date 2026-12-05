@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Group 7 — Full installation guide</title>
+  <style>
+    @page { margin: 18mm 16mm; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+      color: #1f2937;
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    h1 {
+      font-size: 1.35rem;
+      color: #1a2b4a;
+      border-bottom: 3px solid #c9a227;
+      padding-bottom: 0.35rem;
+      margin-top: 0;
+    }
+    h2 {
+      font-size: 1.05rem;
+      color: #1a2b4a;
+      margin-top: 1.35rem;
+      page-break-after: avoid;
+    }
+    .meta { font-size: 0.85rem; color: #4b5563; margin-bottom: 1.25rem; }
+    .tag {
+      display: inline-block;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-right: 0.35rem;
+    }
+    code, pre {
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      font-size: 0.88em;
+    }
+    pre {
+      background: #f8fafc;
+      border: 1px solid #d4cfc4;
+      border-radius: 6px;
+      padding: 0.65rem 0.85rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 0.5rem 0 1rem;
+    }
+    th, td {
+      border: 1px solid #d4cfc4;
+      padding: 0.4rem 0.55rem;
+      text-align: left;
+    }
+    th { background: #1a2b4a; color: #fff; }
+    tr:nth-child(even) { background: #faf9f7; }
+    ol, ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.35rem; }
+    .checklist { list-style: none; padding-left: 0; }
+    .checklist li::before { content: "☐ "; font-weight: bold; }
+    footer {
+      margin-top: 2rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #d4cfc4;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+    @media print {
+      body { padding: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Group 7 Workforce Attendance Hub — Full installation guide</h1>
+  <p class="meta">
+    <span class="tag">Full version</span>
+    <span class="tag">Teammates</span><br />
+    You received <strong>group7-full-team-package.zip</strong>. This PDF is in <code>install/</code> after unzip.
+  </p>
+
+  <h2>1. Unzip the package</h2>
+  <ol>
+    <li>Save <code>group7-full-team-package.zip</code> anywhere (Desktop, Documents, etc.).</li>
+    <li>Double-click to unzip → folder <code>group7-full-team-package/</code>.</li>
+    <li>Read <code>README-FIRST.txt</code> in that folder (short summary).</li>
+  </ol>
+
+  <h2>2. Package layout</h2>
+  <pre>group7-full-team-package/
+  README-FIRST.txt
+  install/
+    group7-cursor-skill-installation-guide.pdf   ← this document
+  cursor-skill/
+    group7-absence-dashboard.skill.md
+  demo/
+    group7-monthly-absence-report-prototype.html
+    group7-attendance-statistics-chart.html
+    group7-dining-food-menu-sample.html
+    group7-shuttle-bus-schedule-sample.html
+    group7-internal-vacancy-sample.html
+    group7-dining-menu-images/   (photos)
+    group7-oct2026-sample/      (CSVs + bundle)
+    group7-demo-users.csv
+    START-DEMO-SERVER.md</pre>
+
+  <h2>3. Run the full browser demo (recommended)</h2>
+  <p>The <strong>demo</strong> folder must be served over HTTP so CSV load, statistics chart, and quick links work. Do <strong>not</strong> double‑click the dashboard HTML file.</p>
+  <p><strong>Easiest (Mac + Windows):</strong> in <code>demo/</code>, double‑click <code>start-demo-mac.command</code> (Mac) or <code>start-demo-windows.bat</code> (Windows). Keep that window open. Open the localhost URL shown.</p>
+
+  <h3>Mac (manual)</h3>
+  <ol>
+    <li>Open <strong>Terminal</strong> (Applications → Utilities → Terminal).</li>
+    <li>
+      <pre>cd ~/Downloads/group7-full-team-package/demo
+python3 -m http.server 8765</pre>
+      (Change the path if you unzipped elsewhere — you must end inside <code>demo</code>.)</li>
+    <li>Leave Terminal open. In Chrome, Edge, or Safari open:<br />
+      <code>http://localhost:8765/group7-monthly-absence-report-prototype.html</code></li>
+  </ol>
+
+  <h3>Windows (manual)</h3>
+  <ol>
+    <li>Open <strong>Command Prompt</strong> or <strong>PowerShell</strong> (Start menu → type “cmd” or “PowerShell”).</li>
+    <li>Go to your unzipped <code>demo</code> folder, for example:
+      <pre>cd %USERPROFILE%\Downloads\group7-full-team-package\demo</pre>
+      Or in PowerShell:
+      <pre>cd $env:USERPROFILE\Downloads\group7-full-team-package\demo</pre>
+      Tip: In File Explorer, open the <code>demo</code> folder, click the address bar, copy the path, then <code>cd </code> and paste.</li>
+    <li>Start the local server (try in order until one works):
+      <pre>py -m http.server 8765</pre>
+      If that fails:
+      <pre>python -m http.server 8765</pre>
+      If Python is missing: install from <a href="https://www.python.org/downloads/">python.org</a> and tick <strong>Add python.exe to PATH</strong>, then try again.</li>
+    <li>Leave the window open. In <strong>Chrome</strong> or <strong>Edge</strong> open:<br />
+      <code>http://localhost:8765/group7-monthly-absence-report-prototype.html</code></li>
+    <li>Allow pop-ups for <code>localhost</code> if you use <strong>View statistics chart</strong>.</li>
+  </ol>
+  <p>Sign in after the page loads (section 7).</p>
+  <p><strong>HR:</strong> use <strong>Load demo data (on demand)</strong> — data loads from <code>group7-oct2026-sample/</code> on disk.<br />
+  <strong>Dept heads:</strong> demo data loads automatically on sign-in.</p>
+
+  <h2>4. What the full demo includes</h2>
+  <ul>
+    <li>Attendance register, Dashboard criteria, download CSV</li>
+    <li><strong>View statistics chart</strong> (popup; choose bar, pie, stacked, lollipop)</li>
+    <li>Quick links ticker: food menu, shuttle bus, internal vacancy (sample pages)</li>
+    <li>HR policy, data import, scheduled demo reload (HR)</li>
+  </ul>
+
+  <h2>5. Install the Cursor skill (optional)</h2>
+  <p>Use the file in <code>cursor-skill/</code> — not the copy inside the large markdown unless you prefer that path.</p>
+  <ol>
+    <li>Choose a project folder to open in Cursor (e.g. <code>HR-Workshop</code>).</li>
+    <li>Create:
+      <pre>&lt;project&gt;/.cursor/skills/group7-absence-dashboard/</pre>
+    </li>
+    <li>Copy <code>cursor-skill/group7-absence-dashboard.skill.md</code> into that folder.</li>
+    <li><strong>Rename</strong> to <code>SKILL.md</code>.</li>
+    <li>In Cursor: <strong>File → Open Folder…</strong> → select <code>&lt;project&gt;</code>.</li>
+    <li>New <strong>Agent</strong> chat → ask: <em>“Use Group 7 absence dashboard — help me run the workshop demo.”</em></li>
+  </ol>
+
+  <h2>6. Troubleshooting</h2>
+  <ul class="checklist">
+    <li><strong>404</strong> — server not started from <code>demo</code>, or wrong port; see <code>START-DEMO-SERVER.md</code></li>
+    <li><strong>Ticker / chart broken</strong> — use <code>http://localhost:8765/...</code>, not double-click HTML (<code>file://</code>)</li>
+    <li><strong>Statistics popup empty</strong> — allow pop-ups; click chart again after data is loaded</li>
+    <li><strong>Cursor skill</strong> — workspace must contain <code>.cursor</code>; file must be <code>SKILL.md</code>; new Agent chat</li>
+  </ul>
+
+  <h2>7. Demo logins</h2>
+  <table>
+    <thead>
+      <tr><th>Role</th><th>Email</th><th>Password</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>HR Admin</td><td>hr@demo.local</td><td>demo123</td></tr>
+      <tr><td>HR Dept Head</td><td>andrew.hrhead@demo.local</td><td>Group7-2026</td></tr>
+      <tr><td>IT Dept Head</td><td>sam.ithead@demo.local</td><td>Group7-IT</td></tr>
+      <tr><td>FM Dept Head</td><td>fm.head@demo.local</td><td>Group7-FM</td></tr>
+    </tbody>
+  </table>
+  <p>Also in <code>demo/group7-demo-users.csv</code>.</p>
+
+  <h2>8. Lightweight mode (no zip)</h2>
+  <p>If you only have <code>group7-absence-dashboard.skill.md</code>: open it, copy the embedded HTML block to <code>.html</code>, open in browser. CSV-from-disk and ticker sample pages require this full <code>demo</code> package.</p>
+
+  <footer>
+    Workshop prototype only · synthetic data · not for production · ABC Company / Group 7 demo
+  </footer>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Group 7 — Training slideshow</title>
+  <style>
+    :root {
+      --navy: #1a2b4a;
+      --teal: #0d9488;
+      --gold: #c9a227;
+      --bone: #f5f2eb;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: system-ui, sans-serif; background: var(--navy); color: #fff; }
+    .deck { height: 100%; display: flex; flex-direction: column; }
+    .slide {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem clamp(1.5rem, 5vw, 4rem);
+      background: linear-gradient(145deg, var(--navy) 0%, #243656 55%, #0d5c55 100%);
+    }
+    .slide.active { display: flex; }
+    .slide h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 1rem; border-bottom: 3px solid var(--gold); padding-bottom: 0.5rem; max-width: 36rem; }
+    .slide p, .slide li { font-size: clamp(1rem, 2.2vw, 1.25rem); line-height: 1.55; max-width: 40rem; opacity: 0.95; }
+    .slide ul { margin: 0.5rem 0; }
+    .slide code { background: rgba(0,0,0,0.25); padding: 0.15rem 0.35rem; border-radius: 4px; font-size: 0.92em; }
+    .on-screen { margin-top: 1.25rem; padding: 0.75rem 1rem; background: rgba(201,162,39,0.2); border-left: 4px solid var(--gold); border-radius: 0 6px 6px 0; font-size: 0.95rem; }
+    .zh { margin-top: 1rem; font-size: 0.95rem; opacity: 0.85; }
+    .bar {
+      display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 1rem;
+      background: rgba(0,0,0,0.35); flex-wrap: wrap;
+    }
+    button {
+      background: var(--teal); color: #fff; border: none; padding: 0.45rem 0.9rem;
+      border-radius: 6px; font-size: 0.9rem; cursor: pointer;
+    }
+    button:hover { filter: brightness(1.08); }
+    button.ghost { background: transparent; border: 1px solid rgba(255,255,255,0.35); }
+    audio { max-width: 280px; height: 32px; }
+    .progress { font-size: 0.85rem; opacity: 0.8; margin-left: auto; }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <section class="slide active" data-narration="Welcome to the Workforce Attendance Hub training. This Group 7 workshop prototype uses sample October 2026 data only. It is not for production.">
+      <h2>Welcome</h2>
+      <p>Training for <strong>group7-full-team-package</strong> — review the attendance hub with your team.</p>
+      <p class="zh">歡迎 · 工作坊示範資料，非正式系統。</p>
+    </section>
+    <section class="slide" data-narration="Unzip group7-full-team-package. One rule: do not double-click the dashboard HTML. Start the demo server first, then use localhost in the browser.">
+      <h2>One rule</h2>
+      <ul>
+        <li>Same zip for Mac and Windows</li>
+        <li><strong>Do not</strong> open the dashboard via <code>file://</code></li>
+        <li>Statistics chart and quick links need <code>http://localhost</code></li>
+      </ul>
+      <p class="zh">同一 zip · 勿雙擊 HTML · 請用 localhost。</p>
+    </section>
+    <section class="slide" data-narration="In the demo folder, Mac users double-click start-demo-mac.command. Windows users double-click start-demo-windows.bat. Keep the window open. In the browser, open localhost port 8765, group7-monthly-absence-report-prototype dot html.">
+      <h2>Start the demo</h2>
+      <ul>
+        <li><strong>Mac:</strong> <code>start-demo-mac.command</code></li>
+        <li><strong>Windows:</strong> <code>start-demo-windows.bat</code></li>
+      </ul>
+      <div class="on-screen"><code>http://localhost:8765/group7-monthly-absence-report-prototype.html</code></div>
+      <p class="zh">解壓後在 demo 資料夾啟動腳本，再開啟上述網址。</p>
+    </section>
+    <section class="slide" data-narration="Sign in with demo accounts. HR Admin: hr at demo dot local, password demo123 — then Load demo data. Department heads: sign in and data loads automatically. Try Dashboard criteria, CSV download, View statistics chart, and quick links after sign-in. Allow pop-ups for localhost.">
+      <h2>Sign in & explore</h2>
+      <ul>
+        <li><strong>HR:</strong> hr@demo.local / demo123 → <strong>Load demo data</strong></li>
+        <li><strong>Dept heads:</strong> auto-load after sign-in</li>
+        <li>Statistics chart · ticker · CSV download</li>
+      </ul>
+      <p class="zh">HR 手動載入示範；主管自動載入 · 允許 localhost 彈出視窗。</p>
+    </section>
+    <section class="slide" data-narration="If chart or ticker fails, check localhost not file, server running from demo folder, and you are signed in. See TROUBLESHOOTING and the team user guide. Send feedback: role, screen, must-fix versus nice-to-have. Thank you.">
+      <h2>Help & feedback</h2>
+      <ul>
+        <li><code>TROUBLESHOOTING.md</code> in the zip</li>
+        <li>Share <code>group7-team-user-guide.html</code> with teammates</li>
+        <li>Feedback: role, screen, must-fix vs nice-to-have</li>
+      </ul>
+      <p class="zh">疑難請查 TROUBLESHOOTING · 回饋請註明角色與畫面。</p>
+    </section>
+  </div>
+  <div class="bar">
+    <button type="button" id="prevBtn" class="ghost">← Prev</button>
+    <button type="button" id="nextBtn">Next →</button>
+    <button type="button" id="playBtn">▶ Play with voice</button>
+    <label for="voTrack" style="font-size:0.85rem;opacity:0.85;">Voice:</label>
+    <select id="voTrack" style="font-size:0.85rem;padding:0.25rem;border-radius:4px;">
+      <option value="group7-demo-training-vo-en.mp3">English</option>
+      <option value="group7-demo-training-vo-yue.mp3">粵語</option>
+    </select>
+    <audio id="vo" controls src="group7-demo-training-vo-en.mp3"></audio>
+    <span class="progress" id="prog">1 / 5</span>
+  </div>
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let i = 0;
+    const vo = document.getElementById('vo');
+    const voTrack = document.getElementById('voTrack');
+    voTrack.addEventListener('change', () => { vo.src = voTrack.value; vo.load(); });
+    const synth = window.speechSynthesis;
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, j) => s.classList.toggle('active', j === i));
+      document.getElementById('prog').textContent = (i + 1) + ' / ' + slides.length;
+    }
+    document.getElementById('prevBtn').onclick = () => { synth.cancel(); show(i - 1); };
+    document.getElementById('nextBtn').onclick = () => { synth.cancel(); show(i + 1); };
+    function speakSlide() {
+      const text = slides[i].dataset.narration;
+      if (!text) return;
+      if (vo.src && !vo.paused) vo.pause();
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.95;
+      synth.speak(u);
+    }
+    document.getElementById('playBtn').onclick = () => {
+      if (vo.readyState >= 2 && vo.duration) {
+        vo.currentTime = 0;
+        vo.play().catch(() => speakSlide());
+      } else {
+        speakSlide();
+      }
+    };
+    show(0);
+  </script>
+</body>
+</html>

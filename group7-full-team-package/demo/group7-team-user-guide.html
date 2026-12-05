@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Group 7 — Workforce Attendance Hub · Team user guide</title>
+  <style>
+    @page { margin: 16mm 14mm; }
+    :root {
+      --navy: #1a2b4a;
+      --teal: #0d9488;
+      --gold: #c9a227;
+      --bone: #f5f2eb;
+      --border: #d4cfc4;
+    }
+  }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #1f2937;
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2rem;
+      background: var(--bone);
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      margin: -1.25rem -1rem 1.5rem;
+      padding: 1.25rem 1rem;
+      border-bottom: 4px solid var(--gold);
+    }
+    header h1 { margin: 0 0 0.35rem; font-size: 1.35rem; font-weight: 600; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+    h2 {
+      color: var(--navy);
+      font-size: 1.1rem;
+      margin: 1.75rem 0 0.6rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 2px solid var(--teal);
+    }
+    h3 { font-size: 1rem; color: var(--navy); margin: 1rem 0 0.4rem; }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      margin-right: 0.35rem;
+      margin-bottom: 0.35rem;
+    }
+    .tag-en { background: #e0f2fe; color: #0c4a6e; }
+    .tag-zh { background: #fef3c7; color: #92400e; }
+    .rule {
+      background: #fff;
+      border-left: 5px solid var(--gold);
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 0 6px 6px 0;
+      box-shadow: 0 1px 2px rgba(26,43,74,0.08);
+    }
+    .rule strong { color: var(--navy); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0.5rem 0 1rem; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 0.45rem 0.55rem; text-align: left; }
+    th { background: var(--navy); color: #fff; }
+    tr:nth-child(even) { background: #faf9f7; }
+    pre, code {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.88em;
+    }
+    pre {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.65rem 0.85rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    ol, ul { padding-left: 1.2rem; }
+    li { margin-bottom: 0.35rem; }
+    .steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .steps li {
+      counter-increment: step;
+      margin-bottom: 0.65rem;
+      padding-left: 2rem;
+      position: relative;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      width: 1.4rem;
+      height: 1.4rem;
+      line-height: 1.4rem;
+      text-align: center;
+      background: var(--teal);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .zh-block {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      color: #374151;
+    }
+    footer {
+      margin-top: 2rem;
+      font-size: 0.82rem;
+      color: #6b7280;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+    @media print {
+      body { background: #fff; max-width: none; }
+      header { margin: 0 0 1rem; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Workforce Attendance Hub — Team user guide</h1>
+    <p>Group 7 workshop prototype · October 2026 sample data · synthetic / not for production</p>
+  </header>
+
+  <p>
+    <span class="tag tag-en">English</span>
+    <span class="tag tag-zh">繁體中文</span>
+    Share this file with your team (email, Teams, or print to PDF from the browser).
+    Optional: play the short training in
+    <code>output/group7-training-video/group7-team-training-slides.html</code>.
+  </p>
+
+  <h2>What you received</h2>
+  <p><strong>One zip for everyone (Mac + Windows):</strong> <code>group7-full-team-package.zip</code></p>
+  <ul>
+    <li><code>demo/</code> — dashboard and sample pages (menu, shuttle, vacancies)</li>
+    <li><code>install/</code> — detailed installation PDF</li>
+    <li><code>cursor-skill/</code> — optional Cursor Agent skill (not required to run the demo)</li>
+    <li><code>TROUBLESHOOTING.md</code> — fix chart, ticker, and server issues</li>
+  </ul>
+  <div class="zh-block">
+    <strong>你會收到：</strong>同一個 <code>group7-full-team-package.zip</code>，Mac 與 Windows 共用。
+    解壓後主要用 <code>demo/</code> 資料夾啟動示範；<code>install/</code> 有詳細 PDF。
+  </div>
+
+  <div class="rule">
+    <strong>ONE RULE — do not skip</strong><br />
+    Do <strong>not</strong> double‑click the dashboard HTML file. That opens <code>file://</code> and breaks the
+    <strong>statistics chart</strong> and <strong>quick links ticker</strong>.
+    Always start the local server first, then open <code>http://localhost</code> in the browser.
+    <div class="zh-block" style="border:0;padding-top:0.5rem;margin-top:0.5rem;">
+      <strong>唯一守則：</strong>不要直接雙擊 HTML。請先啟動本機伺服器，再用瀏覽器開啟 localhost 網址。
+    </div>
+  </div>
+
+  <h2>Quick start (3 steps)</h2>
+  <ol class="steps">
+    <li>Unzip <code>group7-full-team-package.zip</code> (Desktop or Documents is fine).</li>
+    <li>Open the <code>demo</code> folder. <strong>Mac:</strong> double‑click <code>start-demo-mac.command</code>.
+      <strong>Windows:</strong> double‑click <code>start-demo-windows.bat</code>. Keep that window open.</li>
+    <li>In Chrome, Edge, or Safari, open:<br />
+      <pre>http://localhost:8765/group7-monthly-absence-report-prototype.html</pre>
+    </li>
+  </ol>
+  <div class="zh-block">
+    <strong>三步驟：</strong>解壓 → 在 <code>demo</code> 雙擊 Mac 的 <code>.command</code> 或 Windows 的 <code>.bat</code>
+    → 瀏覽器開啟上述 localhost 網址。
+  </div>
+
+  <h2>Demo logins</h2>
+  <table>
+    <thead>
+      <tr><th>Role</th><th>Email</th><th>Password</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>HR Admin</td><td>hr@demo.local</td><td>demo123</td></tr>
+      <tr><td>HR Dept Head</td><td>andrew.hrhead@demo.local</td><td>Group7-2026</td></tr>
+      <tr><td>IT Dept Head</td><td>sam.ithead@demo.local</td><td>Group7-IT</td></tr>
+      <tr><td>FM Dept Head</td><td>fm.head@demo.local</td><td>Group7-FM</td></tr>
+      <tr><td>Finance Dept Head</td><td>finance.head@demo.local</td><td>demo123</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What to try after sign-in</h2>
+  <table>
+    <thead>
+      <tr><th>Role</th><th>Start here</th><th>Also try</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>HR Admin</strong></td>
+        <td><strong>Load demo data (on demand)</strong> — reads CSVs from <code>group7-oct2026-sample/</code></td>
+        <td>Policy / import, attendance register, download CSV</td>
+      </tr>
+      <tr>
+        <td><strong>Department head</strong></td>
+        <td>Sign in — demo data loads automatically (no Load button)</td>
+        <td>Dashboard criteria, <strong>View statistics chart</strong>, quick links ticker (after sign-in)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Allow <strong>pop-ups</strong> for <code>localhost</code> if the statistics chart window does not open.</p>
+
+  <h2>Lightweight option (no zip)</h2>
+  <p>If you only install the Cursor skill (<code>group7-absence-dashboard.skill.md</code> → <code>SKILL.md</code>):
+    copy the embedded HTML block to a <code>.html</code> file and open in the browser. Core tables and embedded data work;
+    <strong>statistics chart and ticker sample pages need the full zip + server</strong> above.</p>
+
+  <h2>Troubleshooting (short)</h2>
+  <ul>
+    <li><strong>404 or blank chart/ticker</strong> — server not started from <code>demo/</code>, or you used <code>file://</code>.</li>
+    <li><strong>No ticker</strong> — sign in first (HR or dept head).</li>
+    <li><strong>Chart empty</strong> — load data (HR) or wait for auto-load (dept head); then click chart again.</li>
+    <li><strong>Windows: python not found</strong> — install Python from python.org, tick “Add to PATH”, retry <code>py -m http.server 8765</code>.</li>
+  </ul>
+  <p>Full list: <code>TROUBLESHOOTING.md</code> inside the zip.</p>
+
+  <h2>Feedback for the product team</h2>
+  <p>Reply with: your <strong>role</strong>, <strong>screen</strong>, what you expected, and <strong>must-fix</strong> vs nice-to-have.</p>
+
+  <footer>
+  Workshop prototype · ABC Company Group 7 demo · Facilitator: share zip + this user guide (+ optional training slides folder).
+  </footer>
+</body>
+</html>

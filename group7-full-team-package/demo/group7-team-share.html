@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Group 7 — Team share · WorkForce Attendance Hub</title>
+  <style>
+    :root {
+      --navy: #1a2b4a;
+      --teal: #0d9488;
+      --gold: #c9a227;
+      --bone: #f5f2eb;
+      --border: #d4cfc4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", "PingFang HK", sans-serif;
+      background: var(--bone);
+      color: #1f2937;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      border-bottom: 3px solid var(--gold);
+    }
+    header img { height: 48px; width: auto; }
+    header h1 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+    header p { margin: 0; font-size: 0.82rem; opacity: 0.92; flex: 1 1 200px; }
+    .layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: min(100%, 300px) 1fr;
+      min-height: 0;
+    }
+    aside {
+      background: #fff;
+      border-right: 1px solid var(--border);
+      padding: 1rem;
+      overflow: auto;
+    }
+    aside h2 {
+      margin: 0 0 0.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b7280;
+    }
+    .nav-group { margin-bottom: 1.1rem; }
+    .nav-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      margin-bottom: 0.35rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .nav-btn:hover { border-color: var(--teal); background: #f0fdfa; }
+    .nav-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .nav-btn small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.76rem;
+      opacity: 0.85;
+      margin-top: 0.15rem;
+    }
+    .nav-btn.active small { opacity: 0.95; }
+    .panel-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    .panel-box code { font-size: 0.78rem; word-break: break-all; }
+    .panel-box table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    .panel-box th, .panel-box td {
+      text-align: left;
+      padding: 0.25rem 0.2rem;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: #0f172a;
+    }
+    .frame-bar {
+      padding: 0.4rem 0.75rem;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: center;
+    }
+    .frame-bar a { color: #5eead4; }
+    .frame-wrap { flex: 1; min-height: 0; position: relative; }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;
+    }
+    #overviewPane {
+      display: none;
+      padding: 1.25rem;
+      overflow: auto;
+      background: var(--bone);
+      color: #1f2937;
+      height: 100%;
+    }
+    #overviewPane.show { display: block; }
+    #overviewPane h2 { margin: 0 0 0.75rem; color: var(--navy); font-size: 1.1rem; }
+    #overviewPane ul { margin: 0; padding-left: 1.2rem; }
+    #overviewPane li { margin-bottom: 0.35rem; }
+    #fileBlock {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(26, 43, 74, 0.97);
+      color: #fff;
+      padding: 2rem;
+      overflow: auto;
+    }
+    #fileBlock.on { display: flex; align-items: center; justify-content: center; }
+    #fileBlock .card {
+      max-width: 32rem;
+      background: #fff;
+      color: #1f2937;
+      padding: 1.5rem;
+      border-radius: 12px;
+      border-top: 6px solid var(--gold);
+    }
+    #fileBlock h2 { margin: 0 0 0.75rem; color: var(--navy); }
+    #fileBlock a.btn {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--teal);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { max-height: 42vh; border-right: none; border-bottom: 1px solid var(--border); }
+      main { min-height: 55vh; }
+    }
+  </style>
+</head>
+<body>
+  <div id="fileBlock" role="alert">
+    <div class="card">
+      <h2>Open this pack the right way</h2>
+      <p>Do <strong>not</strong> double-click HTML files. Demo data, charts, and the training voice need a local server.</p>
+      <ol>
+        <li><strong>Mac:</strong> double-click <code>start-demo-mac.command</code> in the <code>demo</code> folder</li>
+        <li><strong>Windows:</strong> double-click <code>start-demo-windows.bat</code></li>
+        <li>Open: <code>http://localhost:8765/group7-team-share.html</code></li>
+      </ol>
+      <a class="btn" href="http://localhost:8765/group7-team-share.html">Try localhost</a>
+    </div>
+  </div>
+
+  <header>
+    <img src="group7-company-logo.svg" alt="Group 7" />
+    <div>
+      <h1>Group 7 · WorkForce Attendance Hub</h1>
+      <p>One page for your team — dashboard, training demo, quick links, and guides.</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside aria-label="Components">
+      <div class="nav-group">
+        <h2>Start</h2>
+        <button type="button" class="nav-btn active" data-view="overview">Overview</button>
+        <button type="button" class="nav-btn" data-src="group7-live-demo-guided.html">
+          Training demo (step-by-step + 粵語)
+          <small>Recommended for new users</small>
+        </button>
+      </div>
+      <div class="nav-group">
+        <h2>Core app</h2>
+        <button type="button" class="nav-btn" data-src="group7-monthly-absence-report-prototype.html">
+          WorkForce Attendance Hub
+          <small>Login, criteria, register, analysis</small>
+        </button>
+        <button type="button" class="nav-btn" data-src="group7-team-user-guide.html">
+          User guide
+          <small>Roles, flows, print to PDF</small>
+        </button>
+      </div>
+      <div class="nav-group">
+        <h2>Quick links (rolling banner)</h2>
+        <button type="button" class="nav-btn" data-src="group7-shuttle-bus-schedule-sample.html">Staff shuttle bus</button>
+        <button type="button" class="nav-btn" data-src="group7-dining-food-menu-sample.html">Dining room menu</button>
+        <button type="button" class="nav-btn" data-src="group7-internal-vacancy-sample.html">Internal vacancies</button>
+        <button type="button" class="nav-btn" data-src="group7-company-event-sample.html">Internal company event</button>
+      </div>
+      <div class="nav-group">
+        <h2>Optional training</h2>
+        <button type="button" class="nav-btn" data-src="group7-training-video/group7-team-training-movie.html">
+          Training movie (slides + audio)
+        </button>
+      </div>
+      <div class="panel-box">
+        <strong>Demo sign-in</strong>
+        <table>
+          <tr><th>HR Admin</th><td>hr@demo.local / demo123</td></tr>
+          <tr><th>IT head</th><td>sam.ithead@demo.local / Group7-IT</td></tr>
+          <tr><th>HR head</th><td>andrew.hrhead@demo.local / Group7-2026</td></tr>
+          <tr><th>FM head</th><td>fm.head@demo.local / Group7-FM</td></tr>
+          <tr><th>Finance</th><td>finance.head@demo.local / demo123</td></tr>
+        </table>
+      </div>
+      <p class="panel-box" style="margin-top:0.65rem;">
+        <strong>Local URL</strong><br />
+        <code id="hubUrl">http://localhost:8765/group7-team-share.html</code>
+      </p>
+    </aside>
+
+    <main>
+      <div class="frame-bar">
+        <span id="frameLabel">Overview</span>
+        <span>·</span>
+        <a id="openTab" href="#" target="_blank" rel="noopener" hidden>Open in new tab</a>
+      </div>
+      <div class="frame-wrap">
+        <div id="overviewPane" class="show">
+          <h2>What’s in this package</h2>
+          <ul>
+            <li><strong>WorkForce Attendance Hub</strong> — sign-in, HR scheduled job, data load, dashboard criteria (period, department, team member, record type), daily register with sorting, total record count, CSV export, statistics chart</li>
+            <li><strong>Analysis</strong> — peak sick-leave period and when most people are late (bottom of dashboard)</li>
+            <li><strong>Training demo</strong> — live app with 8 steps and Cantonese voice</li>
+            <li><strong>Quick links</strong> — shuttle, dining, vacancies, company events (Group 7 branding)</li>
+            <li><strong>User guide</strong> — share with reviewers; print to PDF from the browser</li>
+          </ul>
+          <h2 style="margin-top:1.25rem;">How to share with your team</h2>
+          <ol>
+            <li>Send the whole <code>group7-full-team-package</code> folder or zip (same pack for Mac and Windows).</li>
+            <li>They run <code>start-demo-mac.command</code> or <code>start-demo-windows.bat</code> inside <code>demo</code>.</li>
+            <li>They open this page: <strong>group7-team-share.html</strong> on localhost.</li>
+            <li>Workshop data only — not for production.</li>
+          </ol>
+          <p style="margin-top:1rem;font-size:0.9rem;color:#4b5563;">
+            Tip: choose <strong>Training demo</strong> on the left for a guided walkthrough, then open the <strong>WorkForce Attendance Hub</strong> to explore filters yourself.
+          </p>
+        </div>
+        <iframe id="appFrame" title="Group 7 component" hidden></iframe>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const frame = document.getElementById('appFrame');
+    const overview = document.getElementById('overviewPane');
+    const frameLabel = document.getElementById('frameLabel');
+    const openTab = document.getElementById('openTab');
+    const navButtons = document.querySelectorAll('.nav-btn[data-src], .nav-btn[data-view]');
+
+    function resolveUrl(relativePath) {
+      try {
+        return new URL(relativePath, window.location.href).href;
+      } catch (e) {
+        return relativePath;
+      }
+    }
+
+    function showOverview(btn) {
+      navButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      overview.classList.add('show');
+      frame.hidden = true;
+      frame.removeAttribute('src');
+      frameLabel.textContent = 'Overview';
+      openTab.hidden = true;
+    }
+
+    function showFrame(relativePath, btn) {
+      const url = resolveUrl(relativePath);
+      navButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      overview.classList.remove('show');
+      frame.hidden = false;
+      frame.src = url;
+      frameLabel.textContent = btn.textContent.trim().split('\n')[0];
+      openTab.href = url;
+      openTab.hidden = false;
+    }
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.view === 'overview') showOverview(btn);
+        else if (btn.dataset.src) showFrame(btn.dataset.src, btn);
+      });
+    });
+
+    if (location.protocol === 'file:') {
+      document.getElementById('fileBlock').classList.add('on');
+    } else {
+      const hub = document.getElementById('hubUrl');
+      if (hub) hub.textContent = location.href.split('#')[0];
+    }
+  </script>
+</body>
+</html>
